@@ -9,116 +9,121 @@
     rewardPoints: 150,
     drinks: [
       {
-        id: "cyber-matcha",
-        name: "Cyber Matcha Cloud",
+        id: "uji-matcha",
+        name: "Uji Ceremonial Matcha",
         category: "matcha",
         price: 280,
         points: 60,
-        rating: "4.95",
+        rating: "4.9",
         orders: 1420,
-        icon: "🍵",
-        tag: "Bestseller",
-        vibe: "Electric Kyoto Vibe",
-        notes: "Ceremonial Grade Uji Matcha, Oat Milk Foam, Madagascar Vanilla Caviar, Blue Spirulina Cloud",
-        color: "linear-gradient(135deg, #10b981 0%, #059669 100%)"
+        tag: "Popular",
+        vibe: "Iced Oat Milk",
+        notes: "First-harvest Uji green tea whisked over cold oat milk with light Madagascar vanilla.",
+        color: "linear-gradient(135deg, #1b4d3e 0%, #2d6a4f 100%)"
       },
       {
-        id: "neon-nitro",
-        name: "Neon Nitro Cold Brew",
+        id: "nitro-coldbrew",
+        name: "Single-Origin Cold Brew",
         category: "coffee",
         price: 260,
         points: 55,
-        rating: "4.92",
+        rating: "4.9",
         orders: 1890,
-        icon: "☕",
-        tag: "High Caffeine",
-        vibe: "Cyberpunk Midnight",
-        notes: "18-hr Single-Origin Ethiopian Cold Brew, Nitrogen Infusion, Caramelized Orange Peel, Cacao Dust",
-        color: "linear-gradient(135deg, #f59e0b 0%, #b45309 100%)"
+        tag: "House Roast",
+        vibe: "High Caffeine",
+        notes: "18-hour cold-steeped Ethiopian Yirgacheffe pulled with fine nitrogen micro-foam and cocoa nibs.",
+        color: "linear-gradient(135deg, #2b2438 0%, #4b3b2e 100%)"
       },
       {
-        id: "electric-pitaya",
-        name: "Electric Velvet Pitaya",
+        id: "pitaya-lychee",
+        name: "Dragonfruit Lychee Tonic",
         category: "sparkler",
         price: 290,
         points: 65,
-        rating: "4.98",
+        rating: "4.8",
         orders: 1150,
-        icon: "🌺",
-        tag: "AI Masterpiece",
-        vibe: "Neon Tropic Aurora",
-        notes: "Cold-Pressed Dragonfruit, Lychee Infusion, Coconut Nectar, Sparkling Tonic, Edible 24k Gold Flakes",
-        color: "linear-gradient(135deg, #ec4899 0%, #a855f7 100%)"
+        tag: "Seasonal",
+        vibe: "Chilled Botanical",
+        notes: "Pressed pink dragonfruit and crushed lychee topped with chilled botanical soda and lime zest.",
+        color: "linear-gradient(135deg, #7f1d3a 0%, #9d174d 100%)"
       },
       {
-        id: "nebula-macchiato",
-        name: "Nebula Salted Macchiato",
+        id: "salted-cortado",
+        name: "Salted Caramel Cortado",
         category: "coffee",
         price: 310,
         points: 70,
-        rating: "4.89",
+        rating: "4.9",
         orders: 980,
-        icon: "🪐",
         tag: "Signature",
-        vibe: "Galactic Dream",
-        notes: "Double Ristretto Espresso, Smoked Himalayan Sea Salt, Steamed Velvet Milk, Lavender Infused Foam",
-        color: "linear-gradient(135deg, #6366f1 0%, #4338ca 100%)"
+        vibe: "Double Shot",
+        notes: "Double ristretto pull layered with burnt caramel reduction and lightly salted cold foam.",
+        color: "linear-gradient(135deg, #43326b 0%, #2b224a 100%)"
       },
       {
-        id: "solar-citrus",
-        name: "Solar Citrus Cold Drip",
+        id: "yuzu-tonic",
+        name: "Yuzu Espresso Tonic",
         category: "sparkler",
         price: 240,
         points: 50,
-        rating: "4.88",
+        rating: "4.8",
         orders: 820,
-        icon: "🍊",
-        tag: "Hydration Peak",
-        vibe: "Sunburst Radiance",
-        notes: "Yuzu Citrus Extract, Blood Orange Reduction, Cascara Coffee Cherry Tea, Sparkling Glacier Water",
-        color: "linear-gradient(135deg, #f97316 0%, #ea580c 100%)"
+        tag: "Citrus",
+        vibe: "Refreshing",
+        notes: "Chilled espresso floated over dry tonic water with fresh yuzu peel and rosemary.",
+        color: "linear-gradient(135deg, #164e63 0%, #0e7490 100%)"
       },
       {
-        id: "ruby-hibiscus",
-        name: "Ruby Hibiscus Botanical",
+        id: "hibiscus-cooler",
+        name: "Hibiscus Berry Cooler",
         category: "sparkler",
         price: 220,
         points: 45,
-        rating: "4.85",
+        rating: "4.7",
         orders: 730,
-        icon: "🍷",
-        tag: "Antioxidant",
-        vibe: "Zen Botanical Garden",
-        notes: "Wild Egyptian Hibiscus, Rosehip Syrup, Lemongrass Mist, Clarified Apple Essence, Pomegranate Pearls",
-        color: "linear-gradient(135deg, #e11d48 0%, #9f1239 100%)"
+        tag: "Caffeine Free",
+        vibe: "Tart & Crisp",
+        notes: "Whole-flower Egyptian hibiscus steeped cold with pomegranate juice and fresh lemongrass.",
+        color: "linear-gradient(135deg, #881337 0%, #6b1433 100%)"
       },
       {
-        id: "obsidian-mocha",
-        name: "Obsidian Belgian Mocha",
+        id: "dark-mocha",
+        name: "Single-Estate Dark Mocha",
         category: "coffee",
         price: 320,
         points: 75,
-        rating: "4.96",
+        rating: "4.9",
         orders: 1640,
-        icon: "🍫",
-        tag: "Decadent",
-        vibe: "Dark Velvet Luxury",
-        notes: "85% Single-Estate Belgian Dark Chocolate, Espresso Roast, Almond Velouté, Torched Marshmallow Cream",
-        color: "linear-gradient(135deg, #475569 0%, #1e293b 100%)"
+        tag: "Classic",
+        vibe: "70% Cacao",
+        notes: "70% dark cacao ganache folded into double espresso and velvety steamed milk.",
+        color: "linear-gradient(135deg, #3c2317 0%, #5e3824 100%)"
       },
       {
-        id: "zen-pistachio",
-        name: "Zen Cardamom Pistachio",
+        id: "cardamom-pistachio",
+        name: "Cardamom Pistachio Latte",
         category: "matcha",
         price: 340,
         points: 80,
-        rating: "4.97",
+        rating: "4.9",
         orders: 1290,
-        icon: "✨",
-        tag: "Artisan Craft",
-        vibe: "Spice Route Serenity",
-        notes: "Stone-Ground Sicilian Pistachio Cream, Green Cardamom Infused Milk, Micro-foamed Espresso, Saffron Threads",
-        color: "linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)"
+        tag: "House Special",
+        vibe: "Spiced Nutty",
+        notes: "Roasted pistachio butter whisked with crushed green cardamom, textured milk, and saffron.",
+        color: "linear-gradient(135deg, #134e4a 0%, #115e59 100%)"
+      },
+      {
+        id: "roasted-hojicha",
+        name: "Roasted Hojicha Latte",
+        category: "matcha",
+        price: 270,
+        points: 55,
+        rating: "4.8",
+        orders: 910,
+        tag: "Low Caffeine",
+        vibe: "Toasted Tea",
+        notes: "Slow-roasted Kyoto hojicha green tea whisked with textured whole milk and toasted brown sugar.",
+        color: "linear-gradient(135deg, #5c4033 0%, #3d2b1f 100%)"
       }
     ],
     goal: 18400,
@@ -211,7 +216,13 @@
         vaults: Array.isArray(stored.vaults) && stored.vaults.length ? stored.vaults : structuredClone(INITIAL_STATE.vaults),
         contacts: Array.isArray(stored.contacts) ? stored.contacts : INITIAL_STATE.contacts,
         rewardPoints: typeof stored.rewardPoints === "number" ? stored.rewardPoints : INITIAL_STATE.rewardPoints,
-        drinks: Array.isArray(stored.drinks) && stored.drinks.length ? stored.drinks : structuredClone(INITIAL_STATE.drinks),
+        drinks: (() => {
+          if (!Array.isArray(stored.drinks) || !stored.drinks.length) return structuredClone(INITIAL_STATE.drinks);
+          const hasLegacy = stored.drinks.some((d) => d.id === "cyber-matcha");
+          if (!hasLegacy) return stored.drinks;
+          const customOnes = stored.drinks.filter((d) => d.isCustom);
+          return [...customOnes, ...structuredClone(INITIAL_STATE.drinks)];
+        })(),
         notifications: Array.isArray(stored.notifications) ? stored.notifications : INITIAL_STATE.notifications,
         history: Array.isArray(stored.history) ? stored.history : INITIAL_STATE.history
       };
@@ -526,7 +537,7 @@
     if (!form) return;
 
 
-    // Landing Atmosphere Switcher (Cinematic Video / 3D Cyber Mesh / Obsidian Dark)
+    // Landing Background Mode Switcher (Ambient Video / 3D Card / Solid Dark)
     const atmosphereBtn = document.querySelector("#atmosphere-toggle-btn");
     const atmosphereLabel = document.querySelector("#atmosphere-label");
     const videoContainer = document.querySelector("#cinematic-bg-container");
@@ -534,9 +545,9 @@
 
     if (atmosphereBtn) {
       const ATMOSPHERES = [
-        { id: "video", label: "Cinematic Video" },
-        { id: "mesh", label: "3D Cyber Mesh" },
-        { id: "obsidian", label: "Obsidian Dark" }
+        { id: "video", label: "Ambient Video" },
+        { id: "mesh", label: "3D Card" },
+        { id: "obsidian", label: "Solid Dark" }
       ];
 
       const applyAtmosphere = (mode, notify = false) => {
@@ -547,7 +558,7 @@
           }
           if (cinematicCanvas) {
             cinematicCanvas.style.display = "block";
-            cinematicCanvas.style.opacity = "0.35";
+            cinematicCanvas.style.opacity = "0.28";
           }
         } else if (mode === "mesh") {
           if (videoContainer) {
@@ -563,7 +574,6 @@
             cinematicCanvas.style.opacity = "1";
           }
         } else {
-          // obsidian minimal dark
           if (videoContainer) {
             videoContainer.style.opacity = "0";
             setTimeout(() => {
@@ -585,7 +595,7 @@
         localStorage.setItem("payoo_landing_atmosphere", mode);
         if (notify) {
           const match = ATMOSPHERES.find((a) => a.id === mode) || ATMOSPHERES[0];
-          toast(`Atmosphere switched to: ${match.label}`);
+          toast(`Background set to ${match.label}`);
         }
       };
 
@@ -668,7 +678,9 @@
 
     let state = getState();
     let balanceVisible = true;
-    let selectedView = "overview";
+    const validViews = new Set(["overview", "cards", "vaults", "activity", "insights", "rewards"]);
+    const requestedView = params.get("view");
+    let selectedView = validViews.has(requestedView) ? requestedView : "overview";
     let activeFilter = "all";
     let activePeriod = "all";
     let previousBalance = state.balance;
@@ -736,13 +748,13 @@
       const pageHeading = document.querySelector("#page-heading");
       if (!pageHeading) return;
       if (view === "overview") {
-        pageHeading.innerHTML = `${getGreeting()}, Shihab <span>✦</span>`;
+        pageHeading.textContent = `${getGreeting()}, Shihab`;
       } else {
         const titles = {
-          activity: "Your Activity",
+          activity: "Transactions",
           insights: "Financial Insights",
-          rewards: "Payoo Rewards",
-          cards: "Cards & Security",
+          rewards: "Rewards & Café",
+          cards: "Cards & Controls",
           vaults: "Vaults & Gold"
         };
         pageHeading.textContent = titles[view] || "Payoo Wallet";
@@ -782,7 +794,7 @@
       const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
       const dayTotals = [0, 0, 0, 0, 0, 0, 0];
 
-      // Sum actual outflows across recent transactions
+      // Sum actual outflows across recorded transactions
       state.history.forEach((tx) => {
         if (tx.direction < 0) {
           const d = new Date(tx.at).getDay(); // 0 is Sun
@@ -791,32 +803,21 @@
         }
       });
 
-      // Default baseline fallback if empty
-      const defaultVals = [1200, 2400, 850, 3100, 1850, 4200, 950];
-      const finalTotals = dayTotals.map((val, i) => Math.max(val, defaultVals[i]));
-      const maxVal = Math.max(...finalTotals, 1);
-      const weekSum = finalTotals.reduce((a, b) => a + b, 0);
+      const maxVal = Math.max(...dayTotals, 1);
+      const weekSum = dayTotals.reduce((a, b) => a + b, 0);
 
       if (totalEl) totalEl.textContent = `৳${money(weekSum)}`;
       if (avgEl) avgEl.textContent = `৳${money(weekSum / 7)}`;
 
-      chartEl.innerHTML = finalTotals.map((amt, idx) => {
-        const pct = Math.min(100, Math.max(12, Math.round((amt / maxVal) * 100)));
+      chartEl.innerHTML = dayTotals.map((amt, idx) => {
+        const pct = amt > 0 ? Math.min(100, Math.max(14, Math.round((amt / maxVal) * 100))) : 6;
+        const opacityStyle = amt > 0 ? "1" : "0.28";
         return `
-          <div class="chart-col" style="height: 0%;" data-target-height="${pct}%">
-            <div class="chart-tooltip">${days[idx]}: ৳${money(amt)} (${pct}%)</div>
+          <div class="chart-col" style="height: ${pct}%; opacity: ${opacityStyle};">
+            <div class="chart-tooltip">${days[idx]}: ৳${money(amt)}</div>
           </div>
         `;
       }).join("");
-
-      // Trigger spring growth on next frame
-      requestAnimationFrame(() => {
-        chartEl.querySelectorAll(".chart-col").forEach((col, idx) => {
-          setTimeout(() => {
-            col.style.height = col.dataset.targetHeight;
-          }, idx * 45);
-        });
-      });
     };
 
     // Render Category Breakdown
@@ -829,6 +830,7 @@
         "pay-bill": { label: "Utility & Bills", amount: 0, color: "#876ad7" },
         cashout: { label: "Agent Cash Out", amount: 0, color: "#f5a049" },
         recharge: { label: "Mobile Recharge", amount: 0, color: "#19b889" },
+        "drink-order": { label: "Café & Lifestyle", amount: 0, color: "#ec4899" },
         goal: { label: "Savings & Goals", amount: 0, color: "#22a981" }
       };
 
@@ -1124,6 +1126,7 @@
       if (view === "rewards" || view === "cards") { if (typeof renderDrinkCards === "function") renderDrinkCards(); }
       window.scrollTo({ top: 0, behavior: "smooth" });
       document.querySelector(".sidebar")?.classList.remove("is-open");
+      document.querySelector("#sidebar-backdrop")?.classList.add("hidden");
     };
 
     // Transaction form templates
@@ -1329,7 +1332,7 @@
             </label>
             <button class="button button--primary" type="submit">Confirm & Transact <i class="fa-solid fa-arrow-right"></i></button>
           </form>
-          <div class="security-strip"><i class="fa-solid fa-shield-heart"></i><span>End-to-end encrypted with Payoo security</span></div>
+          <div class="security-strip"><i class="fa-solid fa-shield-halved"></i><span>PIN authorization required before confirming</span></div>
         </div>
       `;
 
@@ -1517,7 +1520,7 @@
             <div><span>Counterparty / Details</span><strong>${safe(tx.detail)}</strong></div>
             <div><span>Fee / Charge</span><strong>${tx.fee ? `৳${money(tx.fee)}` : "৳0.00 (Free)"}</strong></div>
             <div><span>Balance After</span><strong>৳${money(tx.balanceAfter ?? state.balance)}</strong></div>
-            <div><span>Status</span><strong style="color:var(--mint);"><i class="fa-solid fa-shield-check"></i> Verified</strong></div>
+            <div><span>Status</span><strong style="color:var(--mint);"><i class="fa-solid fa-circle-check"></i> Completed</strong></div>
           </div>
           <div class="receipt-actions">
             <button id="copy-txid-btn" class="subtle-button" type="button"><i class="fa-regular fa-copy"></i> Copy ID</button>
@@ -1768,15 +1771,15 @@
         { id: "scan", title: "Scan QR Code to Pay", desc: "Viewfinder camera scan", icon: "fa-qrcode", group: "Services", run: () => openScanQR() },
         { id: "myqr", title: "My Personal QR Code", desc: "Show to receive money", icon: "fa-qrcode", group: "Services", run: () => openMyQR() },
         { id: "bonus", title: "Redeem Welcome Reward (৳100)", desc: "Use code PAYOO100", icon: "fa-gift", group: "Services", run: () => openTransaction("bonus") },
-        { id: "cafe", title: "Payoo Café Lounge & Drinks", desc: "AI artisan coffee & member drinks", icon: "fa-mug-hot", group: "Lifestyle", run: () => navigate("rewards") },
-        { id: "craft-drink", title: "AI Barista Studio", desc: "Synthesize molecular custom drinks", icon: "fa-wand-magic-sparkles", group: "Lifestyle", run: () => openAiCrafterStudio() },
-        { id: "order-matcha", title: "1-Tap Order: Cyber Matcha Cloud", desc: "৳280 · Ceremonial Uji Matcha & Oat Foam", icon: "fa-leaf", group: "Lifestyle", run: () => handleOrderDrink("cyber-matcha") },
-        { id: "order-nitro", title: "1-Tap Order: Neon Nitro Cold Brew", desc: "৳260 · 18-hr Single-Origin Nitrogen Brew", icon: "fa-coffee", group: "Lifestyle", run: () => handleOrderDrink("neon-nitro") },
-        { id: "video-bg", title: "Toggle Cinematic Video Background", desc: "Ambient motion visuals", icon: "fa-film", group: "Preferences", run: () => toggleDashboardVideo() },
-        { id: "nav-overview", title: "Navigate: Overview", desc: "Wallet balance & summary", icon: "fa-grid-2", group: "Navigation", run: () => navigate("overview") },
-        { id: "nav-activity", title: "Navigate: Activity Feed", desc: "Transaction history & receipts", icon: "fa-arrow-right-arrow-left", group: "Navigation", run: () => navigate("activity") },
-        { id: "nav-insights", title: "Navigate: Insights", desc: "7-day trends & categories", icon: "fa-chart-pie", group: "Navigation", run: () => navigate("insights") },
-        { id: "nav-rewards", title: "Navigate: Rewards", desc: "Payoo Plus discounts", icon: "fa-sparkles", group: "Navigation", run: () => navigate("rewards") },
+        { id: "cafe", title: "Rewards & Café Menu", desc: "Partner drinks and member vouchers", icon: "fa-mug-hot", group: "Lifestyle", run: () => navigate("rewards") },
+        { id: "craft-drink", title: "Custom Drink Builder", desc: "Save a custom drink recipe to menu", icon: "fa-sliders", group: "Lifestyle", run: () => openAiCrafterStudio() },
+        { id: "order-matcha", title: "Order: Uji Ceremonial Matcha", desc: "৳280 · First-harvest Uji green tea & oat milk", icon: "fa-leaf", group: "Lifestyle", run: () => handleOrderDrink("uji-matcha") },
+        { id: "order-coldbrew", title: "Order: Single-Origin Cold Brew", desc: "৳260 · 18-hour Ethiopian cold brew", icon: "fa-mug-hot", group: "Lifestyle", run: () => handleOrderDrink("nitro-coldbrew") },
+        { id: "video-bg", title: "Toggle Ambient Video Background", desc: "Switch subtle dashboard video backdrop", icon: "fa-film", group: "Preferences", run: () => toggleDashboardVideo() },
+        { id: "nav-overview", title: "Navigate: Overview", desc: "Wallet balance & summary", icon: "fa-house", group: "Navigation", run: () => navigate("overview") },
+        { id: "nav-activity", title: "Navigate: Transactions", desc: "Transaction ledger & receipts", icon: "fa-arrow-right-arrow-left", group: "Navigation", run: () => navigate("activity") },
+        { id: "nav-insights", title: "Navigate: Insights", desc: "Weekly spend & categories", icon: "fa-chart-pie", group: "Navigation", run: () => navigate("insights") },
+        { id: "nav-rewards", title: "Navigate: Rewards & Café", desc: "Member vouchers & café menu", icon: "fa-mug-hot", group: "Navigation", run: () => navigate("rewards") },
         { id: "theme", title: "Toggle Dark / Light Theme", desc: `Currently ${state.theme}`, icon: "fa-moon", group: "Preferences", run: () => toggleTheme() },
         { id: "pin", title: "Change Security PIN", desc: "Update 4-digit password", icon: "fa-key", group: "Preferences", run: () => openChangePin() },
         { id: "contact", title: "Add New Contact", desc: "Save person for quick transfers", icon: "fa-user-plus", group: "Preferences", run: () => openAddContact() },
@@ -1788,7 +1791,7 @@
         { id: "freeze-card", title: "Freeze / Unfreeze Card", desc: "Instantly pause card transactions", icon: "fa-snowflake", group: "Cards", run: () => { const sw = document.querySelector("#card-freeze-toggle"); if (sw) { sw.checked = !sw.checked; sw.dispatchEvent(new Event("change")); } } },
         { id: "new-vault", title: "Create Savings Vault", desc: "Start a new savings goal target", icon: "fa-piggy-bank", group: "Vaults", run: () => document.querySelector("#create-vault-btn")?.click() },
         { id: "gold-trade", title: "Payoo 24K Digital Gold", desc: "Buy or sell fractional gold", icon: "fa-coins", group: "Vaults", run: () => openGoldTrade("buy") },
-        { id: "ai-coach", title: "Payoo Intelligence (AI Coach)", desc: "Ask smart financial questions", icon: "fa-wand-magic-sparkles", group: "Intelligence", run: () => document.querySelector("#ai-coach-btn")?.click() },
+        { id: "ai-coach", title: "Spending Assistant", desc: "View summary of local ledger data", icon: "fa-comment-dots", group: "Insights", run: () => document.querySelector("#ai-coach-btn")?.click() },
         { id: "lock-wallet", title: "Lock Wallet Screen", desc: "Require PIN or biometric unlock", icon: "fa-lock", group: "Security", run: () => document.querySelector("#lock-wallet-btn")?.click() }
       ];
 
@@ -2185,7 +2188,25 @@
     });
 
     // Dialog backdrop click to close
-    [transactionModal, receiptModal, notificationModal, profileModal, contactModal, qrModal, scanQrModal, splitBillModal, pinModal, commandPaletteModal].forEach((diag) => {
+    [
+      transactionModal,
+      receiptModal,
+      notificationModal,
+      profileModal,
+      contactModal,
+      qrModal,
+      scanQrModal,
+      splitBillModal,
+      pinModal,
+      commandPaletteModal,
+      document.querySelector("#ai-coach-dialog"),
+      document.querySelector("#statement-dialog"),
+      document.querySelector("#vault-action-modal"),
+      document.querySelector("#new-vault-modal"),
+      document.querySelector("#gold-trade-modal"),
+      document.querySelector("#ai-drink-modal"),
+      document.querySelector("#drink-order-modal")
+    ].forEach((diag) => {
       if (!diag) return;
       diag.addEventListener("click", (e) => {
         if (e.target === diag) diag.close();
@@ -2195,8 +2216,14 @@
     document.querySelector("#modal-close")?.addEventListener("click", closeModal);
 
     // Sidebar toggle on mobile
+    const sidebarBackdrop = document.querySelector("#sidebar-backdrop");
     document.querySelector("#mobile-menu")?.addEventListener("click", () => {
-      document.querySelector(".sidebar")?.classList.toggle("is-open");
+      const open = document.querySelector(".sidebar")?.classList.toggle("is-open");
+      if (sidebarBackdrop) sidebarBackdrop.classList.toggle("hidden", !open);
+    });
+    sidebarBackdrop?.addEventListener("click", () => {
+      document.querySelector(".sidebar")?.classList.remove("is-open");
+      sidebarBackdrop.classList.add("hidden");
     });
 
     // History search
@@ -2779,14 +2806,14 @@
       if (arcEl) arcEl.style.strokeDashoffset = String(dashOffset);
 
       if (tierEl) {
-        if (totalScore >= 750) tierEl.textContent = "TIER 1 • EXCELLENT";
-        else if (totalScore >= 670) tierEl.textContent = "TIER 2 • VERY GOOD";
-        else tierEl.textContent = "TIER 3 • GOOD";
+        if (totalScore >= 750) tierEl.textContent = "STRONG";
+        else if (totalScore >= 670) tierEl.textContent = "GOOD";
+        else tierEl.textContent = "FAIR";
       }
     };
 
     // -------------------------------------------------------------
-    // AI MONEY COACH (PAYOO INTELLIGENCE)
+    // SPENDING ASSISTANT
     // -------------------------------------------------------------
     const initAICoach = () => {
       const aiDialog = document.querySelector("#ai-coach-dialog");
@@ -2809,29 +2836,33 @@
         let reply = "";
 
         if (promptType === "spending") {
-          userText = "Can you give me a spending summary?";
+          userText = "Give me a spending summary.";
           const outflows = state.history.filter((tx) => tx.direction < 0);
           const totalOutflow = outflows.reduce((s, tx) => s + tx.amount, 0);
-          reply = `You have completed <strong>${outflows.length} outflow transactions</strong> totaling <strong>৳${money(totalOutflow)}</strong>. Your largest spending is concentrated in Transfers and Bills.`;
+          reply = `You have <strong>${outflows.length} outgoing transactions</strong> totaling <strong>৳${money(totalOutflow)}</strong> recorded in your current ledger.`;
         } else if (promptType === "biggest") {
-          userText = "What was my biggest expense?";
+          userText = "What was my largest expense?";
           const outflows = state.history.filter((tx) => tx.direction < 0);
           if (outflows.length === 0) {
-            reply = "You haven't recorded any outflow transactions yet!";
+            reply = "No outgoing transactions have been recorded yet.";
           } else {
             const biggest = outflows.reduce((max, tx) => (tx.amount > max.amount ? tx : max), outflows[0]);
-            reply = `Your highest single expense was <strong>৳${money(biggest.amount)}</strong> for <em>${safe(biggest.label)}</em> (${shortDate(biggest.at)}).`;
+            reply = `Your largest outgoing transaction is <strong>৳${money(biggest.amount)}</strong> for <em>${safe(biggest.label)}</em> on ${shortDate(biggest.at)}.`;
           }
         } else if (promptType === "budget") {
-          userText = "Any tips to optimize my budget?";
-          reply = `You have <strong>৳${money(state.balance)}</strong> in available cash and <strong>৳${money(state.vaults.reduce((s,v)=>s+v.saved,0))}</strong> tucked into savings vaults. Allocating another 5% to your <em>Emergency Fund</em> will push your Financial Health Score past 800!`;
+          userText = "How is my monthly budget looking?";
+          const totalVaultSaved = state.vaults.reduce((s, v) => s + v.saved, 0);
+          const outflowTotal = state.history.filter((tx) => tx.direction < 0).reduce((s, tx) => s + tx.amount, 0);
+          const budgetPct = Math.round((outflowTotal / (state.monthlyBudget || 25000)) * 100);
+          reply = `Available balance: <strong>৳${money(state.balance)}</strong>. Vault savings total: <strong>৳${money(totalVaultSaved)}</strong>. You've used roughly <strong>${budgetPct}%</strong> of your monthly budget cap.`;
         } else if (promptType === "gold") {
-          userText = "How is my 24K gold investment doing?";
+          userText = "How much gold do I currently hold?";
           const val = state.goldGrams * state.goldMarketPrice;
-          reply = `You currently hold <strong>${state.goldGrams.toFixed(4)} grams</strong> of 24K Gold valued at <strong>৳${money(val)}</strong> (Rate: ৳${money(state.goldMarketPrice)}/g). Gold is up +6.8% since your initial deposit.`;
+          reply = `You hold <strong>${state.goldGrams.toFixed(4)} g</strong> of 24K gold worth <strong>৳${money(val)}</strong> at the current rate of ৳${money(state.goldMarketPrice)}/g.`;
         } else {
           userText = customText;
-          reply = `Based on your live ledger (Balance: <strong>৳${money(state.balance)}</strong>), your account is in strong health. You can comfortably afford everyday payments while keeping your savings goals on track.`;
+          const outflows = state.history.filter((tx) => tx.direction < 0).reduce((s, tx) => s + tx.amount, 0);
+          reply = `Your balance is <strong>৳${money(state.balance)}</strong> across <strong>${state.vaults.length} savings vaults</strong>, with <strong>৳${money(outflows)}</strong> in recorded outflows.`;
         }
 
         appendMsg("user", safe(userText));
@@ -2839,13 +2870,13 @@
         setTimeout(() => {
           playSound("beep", state.soundEnabled);
           appendMsg("bot", reply);
-        }, 300);
+        }, 220);
       };
 
       document.querySelector("#ai-coach-btn")?.addEventListener("click", () => {
         playSound("tap", state.soundEnabled);
         if (chatBody && chatBody.children.length === 0) {
-          appendMsg("bot", `Hello Shihab! I'm <strong>Payoo Intelligence</strong>. Your current available balance is <strong>৳${money(state.balance)}</strong> across <strong>${state.vaults.length} vaults</strong>. How can I help you analyze your money today?`);
+          appendMsg("bot", `Hi Shihab — your wallet currently holds <strong>৳${money(state.balance)}</strong> across <strong>${state.vaults.length} vaults</strong>. Pick a quick topic below or ask about your balance or expenses.`);
         }
         if (typeof aiDialog.showModal === "function") aiDialog.showModal();
         else aiDialog.setAttribute("open", "");
@@ -2867,7 +2898,7 @@
     };
 
     // -------------------------------------------------------------
-    // OFFICIAL BANK STATEMENT GENERATOR
+    // ACCOUNT STATEMENT GENERATOR
     // -------------------------------------------------------------
     const initBankStatement = () => {
       const statementDialog = document.querySelector("#statement-dialog");
@@ -2880,6 +2911,8 @@
         const now = new Date();
         const totalInflow = state.history.filter((tx) => tx.direction > 0).reduce((s, tx) => s + tx.amount, 0);
         const totalOutflow = state.history.filter((tx) => tx.direction < 0).reduce((s, tx) => s + tx.amount, 0);
+        const totalFees = state.history.reduce((s, tx) => s + (tx.fee || 0), 0);
+        const computedOpening = state.balance - totalInflow + totalOutflow + totalFees;
 
         const rows = state.history.map((tx) => {
           const isPos = tx.direction > 0;
@@ -2901,11 +2934,11 @@
           <div class="statement-header">
             <div class="statement-header-brand">
               <img src="./assets/logo.png" alt="Payoo Logo" />
-              <span>pay<span>oo</span> MFS</span>
+              <span>pay<span>oo</span></span>
             </div>
             <div style="text-align: right; font-size: 0.82rem; color: #6a6784;">
               <strong style="display: block; color: #1a1932; font-size: 1rem;">ACCOUNT STATEMENT</strong>
-              <span>Licensed by Bangladesh Bank</span><br />
+              <span>Payoo Demo Wallet Sandbox</span><br />
               <span>Generated: ${now.toLocaleDateString("en-BD", { day: "numeric", month: "short", year: "numeric" })}</span>
             </div>
           </div>
@@ -2915,20 +2948,20 @@
               <p>ACCOUNT HOLDER</p>
               <strong>Shihab Atahar</strong>
               <div style="color: #6a6784; font-size: 0.8rem;">Mobile: +880 ${safe(userMobile)}</div>
-              <div style="color: #6a6784; font-size: 0.8rem;">KYC Tier: Tier-2 Fully Verified</div>
+              <div style="color: #6a6784; font-size: 0.8rem;">Status: Verified Demo Account</div>
             </div>
             <div class="statement-meta-block" style="text-align: right;">
-              <p>WALLET ACCOUNT NUMBER</p>
+              <p>ACCOUNT ID</p>
               <strong style="font-family: monospace;">PAYOO-BD-${safe(userMobile)}</strong>
-              <div style="color: #6a6784; font-size: 0.8rem;">Currency: Bangladeshi Taka (BDT ৳)</div>
-              <div style="color: #6a6784; font-size: 0.8rem;">Statement ID: STMT-${Date.now().toString(36).toUpperCase()}</div>
+              <div style="color: #6a6784; font-size: 0.8rem;">Currency: BDT (৳)</div>
+              <div style="color: #6a6784; font-size: 0.8rem;">Ref: STMT-${Date.now().toString(36).toUpperCase()}</div>
             </div>
           </div>
 
           <div class="statement-summary-boxes">
             <div class="summary-box">
               <p>Opening Balance</p>
-              <strong>৳${money(previousBalance)}</strong>
+              <strong>৳${money(computedOpening)}</strong>
             </div>
             <div class="summary-box">
               <p>Total Credits (+)</p>
@@ -2936,7 +2969,7 @@
             </div>
             <div class="summary-box">
               <p>Total Debits (−)</p>
-              <strong style="color: #ee7d68;">−৳${money(totalOutflow)}</strong>
+              <strong style="color: #ee7d68;">−৳${money(totalOutflow + totalFees)}</strong>
             </div>
             <div class="summary-box">
               <p>Closing Balance</p>
@@ -2962,15 +2995,15 @@
 
           <div class="statement-footer-seal">
             <div class="statement-seal-badge">
-              <i class="fa-solid fa-stamp"></i>
+              <i class="fa-solid fa-file-circle-check"></i>
               <div>
-                <strong>PAYOO DIGITAL SETTLEMENT VERIFIED</strong>
-                <div>Client-Side Cryptographic Ledger Integrity Guarantee</div>
+                <strong>LOCAL LEDGER EXPORT</strong>
+                <div>Generated from browser state (no external banking rail connected)</div>
               </div>
             </div>
             <div style="text-align: right; font-size: 0.78rem; color: #8a88a0;">
-              <div>Authorized Electronic Certificate</div>
-              <strong style="color: #1a1932;">CHIEF FINANCIAL SYSTEMS ARCHITECT</strong>
+              <div>Electronic Copy</div>
+              <strong style="color: #1a1932;">Payoo Mobile Bank Demo</strong>
             </div>
           </div>
         `;
@@ -3089,42 +3122,17 @@
     renderGold();
     renderFinancialHealthScore();
 
-    // -------------------------------------------------------------
-    // INTERACTIVE 3D MOUSE PARALLAX TILT & SPECULAR GLARE
-    // -------------------------------------------------------------
-    const initTiltPhysics = () => {
-      const cards = document.querySelectorAll(".tilt-card");
-      cards.forEach((card) => {
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const rotateX = ((y / rect.height) - 0.5) * -12;
-          const rotateY = ((x / rect.width) - 0.5) * 12;
+    // Sound Toggle Controller
+    const initTiltPhysics = () => {};
 
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
-          card.style.setProperty("--mouse-x", `${x}px`);
-          card.style.setProperty("--mouse-y", `${y}px`);
-        });
-
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "";
-        });
-      });
-    };
-
-    // -------------------------------------------------------------
-    // AUDIO VISUALIZER / SOUND FX TOGGLE CONTROLLER
-    // -------------------------------------------------------------
     const initAudioVisualizer = () => {
       const btn = document.querySelector("#soundwave-toggle-btn");
-      const label = document.querySelector("#soundwave-label");
       if (!btn) return;
 
       const updateBtnUI = () => {
         btn.classList.toggle("is-muted", !state.soundEnabled);
-        if (label) label.textContent = state.soundEnabled ? "FX" : "OFF";
-        btn.setAttribute("title", `Sound Effects: ${state.soundEnabled ? "Active (Click to mute)" : "Muted (Click to enable)"}`);
+        btn.innerHTML = `<i class="fa-solid ${state.soundEnabled ? "fa-volume-high" : "fa-volume-xmark"}"></i>`;
+        btn.setAttribute("title", `Sound Effects: ${state.soundEnabled ? "On (Click to mute)" : "Muted (Click to enable)"}`);
       };
       updateBtnUI();
 
@@ -3134,16 +3142,15 @@
         updateBtnUI();
         if (state.soundEnabled) {
           playSound("tap", true);
-          toast("Audio synthesized sound effects enabled.");
+          toast("Sound effects enabled.");
         } else {
           toast("Sound effects muted.");
         }
       });
     };
 
-
     // -------------------------------------------------------------
-    // PAYOO CAFÉ × AI ARTISAN DRINKS & CINEMATIC AMBIANCE
+    // PAYOO CAFÉ DRINKS & CUSTOM RECIPE BUILDER
     // -------------------------------------------------------------
     let renderDrinkCards = () => {};
     let renderRewardsPoints = () => {};
@@ -3151,8 +3158,13 @@
     let openAiCrafterStudio = () => {};
     let toggleDashboardVideo = () => {};
 
+    const getDrinkVisualIcon = (category) => {
+      if (category === "matcha") return '<i class="fa-solid fa-leaf"></i>';
+      if (category === "sparkler") return '<i class="fa-solid fa-wine-glass"></i>';
+      return '<i class="fa-solid fa-mug-hot"></i>';
+    };
+
     const initAiDrinksAndAmbiance = () => {
-      // 1. Dashboard Background Video Overlay Toggle
       const dashboardVideoContainer = document.querySelector("#dashboard-bg-video-container");
       const dashboardVideoToggleBtn = document.querySelector("#dashboard-video-toggle-btn");
 
@@ -3163,7 +3175,7 @@
           dashboardVideoToggleBtn.classList.toggle("is-active", active);
           dashboardVideoToggleBtn.setAttribute(
             "title",
-            active ? "Cinematic Video Ambiance: Active (Click to disable)" : "Cinematic Video Ambiance: Off (Click to enable)"
+            active ? "Ambient Background Video: On (Click to hide)" : "Ambient Background Video: Off (Click to enable)"
           );
         }
         localStorage.setItem("payoo_dashboard_video", active ? "true" : "false");
@@ -3174,7 +3186,7 @@
         const nextState = !isCurrentlyActive;
         applyDashboardVideo(nextState);
         playSound("tap", state.soundEnabled);
-        toast(nextState ? "Cinematic background video ambiance activated." : "Cinematic background video disabled.");
+        toast(nextState ? "Ambient background video enabled." : "Ambient background video hidden.");
       };
 
       if (dashboardVideoToggleBtn) {
@@ -3184,7 +3196,6 @@
         applyDashboardVideo(true);
       }
 
-      // 2. Rewards Points Display Sync
       renderRewardsPoints = () => {
         const ptsDisplay = document.querySelector("#rewards-pts-display");
         if (ptsDisplay) {
@@ -3192,7 +3203,6 @@
         }
       };
 
-      // 3. Modals & Elements
       const aiDrinkModal = document.querySelector("#ai-drink-modal");
       const aiDrinkForm = document.querySelector("#ai-drink-form");
       const aiDrinkClose = document.querySelector("#ai-drink-close");
@@ -3203,6 +3213,7 @@
       const launchAiCrafterBtn = document.querySelector("#launch-ai-crafter-btn");
       const openCrafterFromCardsBtn = document.querySelector("#open-crafter-from-cards-btn");
       const viewAllDrinksCta = document.querySelector("#view-all-drinks-cta");
+      const suggestPairingBtn = document.querySelector("#suggest-pairing-btn");
 
       if (viewAllDrinksCta) {
         viewAllDrinksCta.addEventListener("click", () => navigate("rewards"));
@@ -3211,18 +3222,19 @@
       let activeDrinkCategory = "all";
 
       const createDrinkCardHTML = (drink) => {
+        const visualHtml = getDrinkVisualIcon(drink.iconCategory || drink.category);
         return `
           <article class="drink-card ${drink.isCustom ? "is-custom-synthesis" : ""}" data-drink-card-id="${safe(drink.id)}">
             <div class="drink-header" style="background: ${drink.color};">
               <div class="liquid-wave"></div>
               <div class="liquid-wave liquid-wave--two"></div>
               <span class="drink-tag-pill">${safe(drink.tag)}</span>
-              <div class="drink-visual" aria-hidden="true">${drink.icon}</div>
+              <div class="drink-visual" aria-hidden="true">${visualHtml}</div>
             </div>
             <div class="drink-body">
               <div class="drink-meta">
                 <span class="drink-rating"><i class="fa-solid fa-star"></i> ${safe(drink.rating)}</span>
-                <span><i class="fa-solid fa-fire-flame-curved"></i> ${Number(drink.orders || 1).toLocaleString()} orders</span>
+                <span>${Number(drink.orders || 1).toLocaleString()} orders</span>
                 <span class="drink-vibe">${safe(drink.vibe)}</span>
               </div>
               <h3 class="drink-title">${safe(drink.name)}</h3>
@@ -3233,11 +3245,11 @@
                   <div class="drink-price-val">৳${money(drink.price)} <small style="font-size: 0.72rem; color: var(--violet); font-weight: 700;">/ ${drink.points} pts</small></div>
                 </div>
                 <div class="drink-actions">
-                  <button class="button button--primary button--sm drink-order-btn" type="button" data-drink-id="${safe(drink.id)}" title="Order with Payoo Balance">
-                    <i class="fa-solid fa-bolt"></i> Order
+                  <button class="button button--primary button--sm drink-order-btn" type="button" data-drink-id="${safe(drink.id)}" title="Order using wallet balance">
+                    Order
                   </button>
-                  <button class="button button--soft button--sm drink-redeem-btn" type="button" data-drink-id="${safe(drink.id)}" title="Redeem with ${drink.points} points">
-                    <i class="fa-solid fa-sparkles"></i> Redeem
+                  <button class="button button--soft button--sm drink-redeem-btn" type="button" data-drink-id="${safe(drink.id)}" title="Redeem with ${drink.points} reward points">
+                    Redeem
                   </button>
                 </div>
               </div>
@@ -3260,21 +3272,6 @@
             handleOrderDrink(btn.dataset.drinkId, true);
           });
         });
-
-        // Interactive 3D Card Tilt with Specular Motion
-        container.querySelectorAll(".drink-card").forEach((card) => {
-          card.addEventListener("mousemove", (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const rotateX = ((y / rect.height) - 0.5) * -10;
-            const rotateY = ((x / rect.width) - 0.5) * 10;
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-          });
-          card.addEventListener("mouseleave", () => {
-            card.style.transform = "";
-          });
-        });
       };
 
       renderDrinkCards = (category = activeDrinkCategory) => {
@@ -3285,14 +3282,19 @@
         renderRewardsPoints();
 
         if (rewardsGrid) {
-          const list = category === "all" ? state.drinks : state.drinks.filter((d) => d.category === category);
+          const list = category === "all"
+            ? state.drinks
+            : category === "custom-ai"
+            ? state.drinks.filter((d) => d.isCustom || d.category === "custom-ai")
+            : state.drinks.filter((d) => d.category === category);
+
           if (!list || list.length === 0) {
             rewardsGrid.innerHTML = `
-              <div style="grid-column: 1 / -1; padding: 40px 20px; text-align: center; background: var(--surface); border-radius: 16px; border: 1px dashed var(--line);">
-                <div style="font-size: 2.2rem; margin-bottom: 10px;">🧪</div>
-                <h3 style="margin: 0 0 6px;">No beverages in this category yet</h3>
-                <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 14px;">Use the AI Barista Studio to synthesize a custom molecular drink!</p>
-                <button class="button button--primary button--sm" type="button" onclick="document.querySelector('#launch-ai-crafter-btn')?.click()"><i class="fa-solid fa-wand-magic-sparkles"></i> Open AI Barista Studio</button>
+              <div style="grid-column: 1 / -1; padding: 36px 20px; text-align: center; background: var(--surface); border-radius: 16px; border: 1px dashed var(--line);">
+                <i class="fa-solid fa-mug-hot" style="font-size: 1.8rem; color: var(--muted); margin-bottom: 10px; display: block;"></i>
+                <h3 style="margin: 0 0 6px; font-size: 1rem;">No custom recipes saved yet</h3>
+                <p style="color: var(--muted); font-size: 0.84rem; margin: 0 0 14px;">Create a drink with your preferred base, flavor note, and sweetness.</p>
+                <button class="button button--primary button--sm" type="button" onclick="document.querySelector('#launch-ai-crafter-btn')?.click()"><i class="fa-solid fa-sliders"></i> Open Drink Builder</button>
               </div>
             `;
           } else {
@@ -3302,14 +3304,12 @@
         }
 
         if (lifestyleGrid) {
-          // Top 3 featured or custom synthesized drinks
           const featured = [...state.drinks].sort((a, b) => (b.isCustom ? 1 : 0) - (a.isCustom ? 1 : 0)).slice(0, 3);
           lifestyleGrid.innerHTML = featured.map((drink) => createDrinkCardHTML(drink)).join("");
           attachDrinkCardInteractions(lifestyleGrid);
         }
       };
 
-      // Category Tabs Switching
       const categoryTabsContainer = document.querySelector("#drink-category-tabs");
       if (categoryTabsContainer) {
         categoryTabsContainer.querySelectorAll(".drink-tab-btn").forEach((btn) => {
@@ -3322,11 +3322,10 @@
         });
       }
 
-      // Handle Drink Order & Redeem
       handleOrderDrink = (drinkId, isPointsRedeem = false) => {
         const drink = state.drinks.find((d) => d.id === drinkId);
         if (!drink) {
-          toast("Drink not found.", "error");
+          toast("Drink item not found.", "error");
           return;
         }
 
@@ -3334,26 +3333,24 @@
           const requiredPts = drink.points || 50;
           const currentPts = state.rewardPoints ?? 150;
           if (currentPts < requiredPts) {
-            toast(`Insufficient reward points! You need ${requiredPts} pts, but have ${currentPts} pts.`, "error");
+            toast(`Insufficient points. Need ${requiredPts} pts, currently at ${currentPts} pts.`, "error");
             return;
           }
           state.rewardPoints = currentPts - requiredPts;
-          addTransaction("drink-order", 0, `${drink.name} (Redeemed with ${requiredPts} pts)`, "Café Reward Drink", 0);
+          addTransaction("drink-order", 0, `${drink.name} (Redeemed ${requiredPts} pts)`, "Café Reward Order", 0);
         } else {
           if (state.balance < drink.price) {
-            toast(`Insufficient balance (৳${money(state.balance)}) to order ${drink.name} (৳${money(drink.price)}).`, "error");
+            toast(`Insufficient wallet balance (৳${money(state.balance)}) for ${drink.name} (৳${money(drink.price)}).`, "error");
             return;
           }
-          // Deduct price and award 10 bonus points per purchase
           state.rewardPoints = (state.rewardPoints ?? 150) + 10;
-          addTransaction("drink-order", drink.price, `${drink.name} · Gulshan 2 Flagship Lounge`, "Payoo Café Drink Order", 0);
+          addTransaction("drink-order", drink.price, `${drink.name} · Gulshan 2 Lounge`, "Payoo Café Order", 0);
         }
 
         drink.orders = (drink.orders || 0) + 1;
         save();
         renderDrinkCards();
 
-        // Populate Drink Voucher Sheet
         const orderId = `DRK-${Math.floor(100000 + Math.random() * 900000)}`;
         const nameEl = document.querySelector("#voucher-drink-name");
         const orderIdEl = document.querySelector("#voucher-order-id");
@@ -3363,7 +3360,7 @@
 
         if (nameEl) nameEl.textContent = drink.name;
         if (orderIdEl) orderIdEl.textContent = orderId;
-        if (methodEl) methodEl.textContent = isPointsRedeem ? `Reward Points (${drink.points} pts)` : "Virtual Platinum Card (•••• 9184)";
+        if (methodEl) methodEl.textContent = isPointsRedeem ? `Reward Points (${drink.points} pts)` : "Payoo Wallet (•••• 9184)";
         if (amountEl) amountEl.textContent = isPointsRedeem ? "৳0.00 (Redeemed)" : `৳${money(drink.price)}`;
 
         if (qrBox) {
@@ -3376,16 +3373,14 @@
           else drinkOrderModal.setAttribute("open", "");
         }
 
-        triggerConfetti(55);
-        toast(`☕ Order placed! Pickup voucher for ${drink.name} generated.`, "success");
+        triggerConfetti(36);
+        toast(`Order placed for ${drink.name}. Pickup QR voucher generated.`, "success");
       };
 
-      // Voucher Modal Close and Print
       if (drinkOrderClose) drinkOrderClose.addEventListener("click", () => drinkOrderModal?.close());
       if (doneVoucherBtn) doneVoucherBtn.addEventListener("click", () => drinkOrderModal?.close());
       if (printVoucherBtn) printVoucherBtn.addEventListener("click", () => window.print());
 
-      // AI Drink Crafter Studio Open / Close
       openAiCrafterStudio = () => {
         if (!aiDrinkModal) return;
         playSound("tap", state.soundEnabled);
@@ -3399,7 +3394,6 @@
       if (openCrafterFromCardsBtn) openCrafterFromCardsBtn.addEventListener("click", openAiCrafterStudio);
       if (aiDrinkClose) aiDrinkClose.addEventListener("click", () => aiDrinkModal?.close());
 
-      // Tile selection in Crafter
       ["#base-options", "#vibe-options", "#booster-options"].forEach((gridSelector) => {
         const grid = document.querySelector(gridSelector);
         if (!grid) return;
@@ -3412,23 +3406,49 @@
         });
       });
 
-      // Sweetness Slider
       const sweetnessSlider = document.querySelector("#sweetness-slider");
       const sweetnessValLabel = document.querySelector("#sweetness-val");
+      const SWEET_LABELS = {
+        "0": "0% (Unsweetened)",
+        "25": "25% (Lightly Sweet)",
+        "50": "50% (Balanced)",
+        "75": "75% (Sweet)",
+        "100": "100% (Extra Sweet)"
+      };
       if (sweetnessSlider && sweetnessValLabel) {
-        const SWEET_LABELS = {
-          "0": "0% (Unsweetened)",
-          "25": "25% (Subtle Sweet)",
-          "50": "50% (Standard)",
-          "75": "75% (Sweet Velvet)",
-          "100": "100% (Extra Sweet)"
-        };
         sweetnessSlider.addEventListener("input", () => {
           sweetnessValLabel.textContent = SWEET_LABELS[sweetnessSlider.value] || `${sweetnessSlider.value}%`;
         });
       }
 
-      // AI Crafter Form Submission & Molecular Synthesis Animation
+      // Suggest curated barista pairing
+      if (suggestPairingBtn) {
+        let pairingIdx = 0;
+        const PAIRINGS = [
+          { base: 1, vibe: 1, booster: 0, sweet: "50" }, // Matcha + Cardamom + Oat Milk
+          { base: 3, vibe: 2, booster: 2, sweet: "25" }, // Espresso Tonic + Yuzu + Botanical Fizz
+          { base: 0, vibe: 0, booster: 1, sweet: "50" }, // Cold Brew + Vanilla Bean + Salted Cream
+          { base: 5, vibe: 2, booster: 2, sweet: "75" }  // Berry Refresher + Yuzu + Botanical Fizz
+        ];
+        suggestPairingBtn.addEventListener("click", () => {
+          const pick = PAIRINGS[pairingIdx % PAIRINGS.length];
+          pairingIdx++;
+          const selectIdx = (sel, idx) => {
+            const tiles = document.querySelectorAll(`${sel} .crafter-tile`);
+            tiles.forEach((t, i) => t.classList.toggle("is-selected", i === idx));
+          };
+          selectIdx("#base-options", pick.base);
+          selectIdx("#vibe-options", pick.vibe);
+          selectIdx("#booster-options", pick.booster);
+          if (sweetnessSlider && sweetnessValLabel) {
+            sweetnessSlider.value = pick.sweet;
+            sweetnessValLabel.textContent = SWEET_LABELS[pick.sweet];
+          }
+          playSound("tap", state.soundEnabled);
+          toast("Suggested pairing selected.");
+        });
+      }
+
       if (aiDrinkForm) {
         aiDrinkForm.addEventListener("submit", (e) => {
           e.preventDefault();
@@ -3436,55 +3456,36 @@
           const selectedVibeTile = document.querySelector("#vibe-options .crafter-tile.is-selected");
           const selectedBoosterTile = document.querySelector("#booster-options .crafter-tile.is-selected");
 
-          const baseName = selectedBaseTile?.dataset.base || "Nitro Cold Brew";
-          const baseEmoji = selectedBaseTile?.dataset.emoji || "☕";
-          const baseGrad = selectedBaseTile?.dataset.grad || "linear-gradient(135deg, #10b981, #6955f6)";
+          const baseName = selectedBaseTile?.dataset.base || "Cold Brew";
+          const baseGrad = selectedBaseTile?.dataset.grad || "linear-gradient(135deg, #2b2438 0%, #4b3b2e 100%)";
 
-          const vibeName = selectedVibeTile?.dataset.vibe || "Cyber Energy";
-          const vibeFlavor = selectedVibeTile?.dataset.flavor || "Crisp aromatics with velvet body";
-          const boosterName = selectedBoosterTile?.dataset.booster || "Superfood Booster";
-          const sweetnessText = sweetnessValLabel?.textContent || "50% (Standard)";
+          const vibeName = selectedVibeTile?.dataset.vibe || "Vanilla Bean";
+          const vibeFlavor = selectedVibeTile?.dataset.flavor || "Balanced roast with clean finish";
+          const boosterName = selectedBoosterTile?.dataset.booster || "steamed oat milk";
+          const sweetnessText = sweetnessValLabel?.textContent || "50% (Balanced)";
 
           const inputsStep = document.querySelector("#crafter-inputs-step");
           const synthStep = document.querySelector("#crafter-synthesis-step");
-          const synthEmoji = document.querySelector("#synthesis-emoji");
-          const synthStatus = document.querySelector("#synthesis-status-text");
-          const synthSub = document.querySelector("#synthesis-subtext");
 
-          if (synthEmoji) synthEmoji.textContent = baseEmoji;
           if (inputsStep) inputsStep.classList.add("hidden");
           if (synthStep) synthStep.classList.remove("hidden");
 
           playSound("tap", state.soundEnabled);
 
-          if (synthStatus) synthStatus.textContent = "Analyzing flavor harmonics & molecular density...";
-          if (synthSub) synthSub.textContent = `Aligning ${baseName} with ${vibeName} profile...`;
-
-          setTimeout(() => {
-            if (synthStatus) synthStatus.textContent = `Infusing ${boosterName} into ${baseName}...`;
-            if (synthSub) synthSub.textContent = "Calibrating pH balance, temperature, and micro-foam texture...";
-            playSound("beep", state.soundEnabled);
-          }, 800);
-
-          setTimeout(() => {
-            if (synthStatus) synthStatus.textContent = "Finalizing aromatic volatile compounds & crystal seal...";
-            if (synthSub) synthSub.textContent = "Synthesizing printable digital card & pricing matrix...";
-          }, 1600);
-
           setTimeout(() => {
             const customId = `custom-ai-${Date.now()}`;
             const newDrink = {
               id: customId,
-              name: `AI ${vibeName.split(" ")[0]} ${baseName}`,
+              name: `${vibeName} ${baseName}`,
               category: "custom-ai",
-              price: 320,
-              points: 70,
-              rating: "5.00",
+              iconCategory: selectedBaseTile?.dataset.cat || "coffee",
+              price: 300,
+              points: 65,
+              rating: "5.0",
               orders: 1,
-              icon: baseEmoji,
-              tag: "AI Custom Special",
+              tag: "Custom Recipe",
               vibe: vibeName,
-              notes: `${vibeFlavor}. Infused with ${boosterName}, calibrated at ${sweetnessText} sweetness.`,
+              notes: `${vibeFlavor}, finished with ${boosterName} (${sweetnessText}).`,
               color: baseGrad,
               isCustom: true
             };
@@ -3497,14 +3498,17 @@
             aiDrinkModal?.close();
 
             renderDrinkCards("all");
-            triggerConfetti(65);
+            if (categoryTabsContainer) {
+              categoryTabsContainer.querySelectorAll(".drink-tab-btn").forEach((b) => {
+                b.classList.toggle("is-active", b.dataset.cat === "all");
+              });
+            }
             playSound("success", state.soundEnabled);
-            toast(`✨ Synthesized "${newDrink.name}"! Added to your drink cards menu.`, "success");
-          }, 2400);
+            toast(`Saved "${newDrink.name}" to your drink menu.`, "success");
+          }, 850);
         });
       }
 
-      // Initial render of cards & points
       renderDrinkCards();
     };
 

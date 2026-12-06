@@ -1,7 +1,7 @@
 {
   "name": "Payoo Mobile Bank",
   "short_name": "Payoo",
-  "description": "Next-Gen Bangladeshi Digital Wallet & Financial Platform in Cinematic Motion",
+  "description": "Bangladeshi Digital Wallet & Mobile Financial Sandbox",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0d0b1d",

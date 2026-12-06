@@ -1,5 +1,5 @@
 // Payoo Service Worker for offline asset caching
-const CACHE_NAME = "payoo-v3.2";
+const CACHE_NAME = "payoo-v3.3";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",

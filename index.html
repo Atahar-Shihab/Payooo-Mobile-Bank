@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#17162f" />
-    <meta name="description" content="Payoo — Next-Gen Bangladeshi Digital Wallet. Instant peer-to-peer transfers, mobile airtime top-up, utility bill settlement, QR payments, and real-time financial flow analytics." />
-    <meta property="og:title" content="Payoo — Next-Gen Digital Wallet for Bangladesh" />
-    <meta property="og:description" content="Send money with zero fees, recharge airtime across all 5 networks, settle utility bills, split group expenses, and track your cash flow in Bangladesh's premier fintech digital wallet." />
+    <meta name="description" content="Payoo Mobile Bank: send money with zero fees, recharge airtime, pay utility bills, manage virtual cards and savings vaults in a browser-based wallet sandbox." />
+    <meta property="og:title" content="Payoo — Digital Wallet & Mobile Banking" />
+    <meta property="og:description" content="Send money across Bangladesh, settle utility bills, calculate inward remittance, manage cards and vaults, and track expenses in one clean interface." />
     <meta property="og:image" content="./assets/logo.png" />
     <meta property="og:type" content="website" />
-    <title>Payoo — Next-Gen Digital Wallet for Bangladesh</title>
+    <title>Payoo — Digital Wallet &amp; Mobile Banking</title>
     <link rel="icon" href="./assets/logo.png" type="image/png" />
     <link rel="manifest" href="./manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,11 +17,10 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="./assets/css/app.css" />
-    <!-- Three.js for Subtle 3D Ambient Visuals -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   </head>
   <body class="landing-body">
-    <!-- Cinematic Video & 3D Ambient Background Layer -->
+    <!-- Subtle Ambient Video & Optional 3D Background Layer -->
     <div id="cinematic-bg-container" class="cinematic-bg-container" aria-hidden="true">
       <video id="cinematic-bg-video" class="cinematic-bg-video" autoplay muted loop playsinline preload="auto" poster="./assets/logo.png">
         <source src="./assets/video/bg-cinematic.mp4" type="video/mp4" />
@@ -34,7 +33,6 @@
 
     <!-- Main Landing Page Shell -->
     <div class="landing-page">
-      <!-- Navigation Bar -->
       <header class="landing-nav">
         <a class="brand brand--light" href="./index.html" aria-label="Payoo home">
           <img src="./assets/logo.png" alt="Payoo Logo" />
@@ -42,78 +40,77 @@
         </a>
         <nav class="landing-nav__links" aria-label="Landing navigation">
           <a href="#services">Services</a>
-          <a href="#how-it-works">How It Works</a>
+          <a href="#how-it-works">How it works</a>
           <a href="#security">Security</a>
           <a href="#faq">FAQ</a>
         </nav>
         <div style="display: flex; align-items: center; gap: 10px;">
-          <button id="atmosphere-toggle-btn" class="atmosphere-pill-btn" type="button" title="Switch visual atmosphere (Cinematic Video / 3D Mesh / Minimal)">
+          <button id="atmosphere-toggle-btn" class="atmosphere-pill-btn" type="button" title="Switch background visual style">
             <span class="atmosphere-dot"></span>
-            <span id="atmosphere-label">Cinematic Video</span>
-            <i class="fa-solid fa-sparkles"></i>
+            <span id="atmosphere-label">Ambient Video</span>
+            <i class="fa-solid fa-layer-group" style="font-size: 0.72rem; opacity: 0.85;"></i>
           </button>
           <a href="#signin-portal" class="button button--primary button--sm">
-            Launch Demo <i class="fa-solid fa-arrow-right"></i>
+            Open Demo <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       </header>
 
-      <!-- Hero Section with Value Proposition & Instant Access Portal -->
+      <!-- Hero Section & Sign-In Portal -->
       <section id="hero" class="landing-hero" aria-labelledby="hero-title">
         <div class="landing-hero__content">
           <div class="hero-pill">
-            <span class="pulse-dot"></span> NEXT-GENERATION DIGITAL WALLET
+            <i class="fa-solid fa-wallet" style="font-size: 0.7rem;"></i> DIGITAL BANKING · BANGLADESH
           </div>
           <h1 id="hero-title">
-            Simple, transparent money<br />
-            <span class="gradient-text">for everyday life.</span>
+            Everyday payments,<br />
+            <span class="hero-accent-text">settled in seconds.</span>
           </h1>
           <p class="hero-desc">
-            Send money instantly with zero fees, recharge airtime across all 5 operators, settle utility bills, split group expenses, and track your cash flow in Bangladesh's premier fintech digital wallet.
+            Send money across Bangladesh with zero P2P fees, recharge all 5 mobile networks, pay utility bills, manage virtual cards and savings vaults, and track your spending in one workspace.
           </p>
 
           <div class="hero-actions">
             <a href="#signin-portal" class="button button--primary button--lg">
-              <i class="fa-solid fa-bolt"></i> Launch Live Wallet
+              Sign in to Wallet <i class="fa-solid fa-arrow-right"></i>
             </a>
             <a href="#services" class="button button--glass button--lg">
-              <i class="fa-solid fa-arrow-down"></i> Explore Services
+              Explore features
             </a>
           </div>
 
           <div class="hero-metrics">
             <div>
               <strong>৳0.00</strong>
-              <span>Peer Transfers</span>
+              <span>P2P transfer fee</span>
             </div>
             <div>
               <strong>5 Networks</strong>
-              <span>Instant Recharge</span>
+              <span>Airtime recharge</span>
             </div>
             <div>
-              <strong>2.5% Bonus</strong>
-              <span>Govt Remittance</span>
+              <strong>+2.5%</strong>
+              <span>Remittance incentive</span>
             </div>
             <div>
-              <strong>100% Client-Side</strong>
-              <span>Sandbox Security</span>
+              <strong>Client Sandbox</strong>
+              <span>Runs in browser</span>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Sign-In / Demo Access Portal -->
+        <!-- Demo Access & Sign-In Card -->
         <div id="signin-portal" class="landing-hero__portal">
           <div class="auth-card auth-card--glass">
-            <p class="eyebrow">INSTANT ACCESS</p>
+            <p class="eyebrow">WALLET ACCESS</p>
             <h2>Sign in to Payoo</h2>
-            <p class="muted">Access the live wallet dashboard with demo credentials.</p>
+            <p class="muted">Use your mobile number and 4-digit PIN, or auto-fill the demo account below.</p>
 
-            <!-- Active session alert if already logged in -->
             <div id="active-session-banner" class="session-banner hidden">
               <i class="fa-solid fa-circle-check"></i>
               <div>
                 <strong>Active session found</strong>
-                <small>You're signed in on this device.</small>
+                <small>You're signed in on this browser.</small>
               </div>
               <a href="./home.html" class="button button--soft button--sm">Continue <i class="fa-solid fa-arrow-right"></i></a>
             </div>
@@ -138,23 +135,23 @@
             </form>
 
             <div class="demo-credentials" id="demo-badge" role="button" tabindex="0" title="Click to auto-fill demo credentials">
-              <i class="fa-regular fa-circle-question"></i>
+              <i class="fa-regular fa-circle-user"></i>
               <div class="demo-copy">
                 <span>Demo: <strong>00000000000</strong> · PIN <strong>0000</strong></span>
-                <small>Click to auto-fill sandbox credentials</small>
+                <small>Click to populate demo credentials</small>
               </div>
-              <span class="demo-chip"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto-fill</span>
+              <span class="demo-chip">Auto-fill</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Everyday Financial Services Section -->
+      <!-- Core Services Section (Symmetrical 3x2 Grid) -->
       <section id="services" class="landing-section" aria-labelledby="services-title">
         <div class="landing-section__header">
-          <p class="eyebrow">CORE CAPABILITIES</p>
-          <h2 id="services-title">Engineered for everyday financial freedom.</h2>
-          <p>Whether splitting dinner, paying monthly electricity, or sending funds to family, Payoo eliminates friction with complete fee transparency.</p>
+          <p class="eyebrow">SERVICES</p>
+          <h2 id="services-title">Built around everyday banking.</h2>
+          <p>Everything needed to move money, settle monthly bills, save toward goals, and review account activity without clutter.</p>
         </div>
 
         <div class="feature-grid--landing">
@@ -162,79 +159,48 @@
             <div class="feature-icon-box feature-icon-box--violet">
               <i class="fa-solid fa-paper-plane"></i>
             </div>
-            <h3>Instant Peer Transfers</h3>
-            <p>Send money to any mobile number across Bangladesh with zero platform fees, real-time recipient verification, and instant balance deductions.</p>
+            <h3>Transfers &amp; Cash Out</h3>
+            <p>Send money to any 11-digit Bangladeshi mobile number at ৳0.00 fee, or withdraw via an agent with a transparent 1.49% charge preview.</p>
           </article>
 
           <article class="feature-card--glass">
             <div class="feature-icon-box feature-icon-box--mint">
               <i class="fa-solid fa-mobile-screen-button"></i>
             </div>
-            <h3>Mobile Airtime Recharge</h3>
-            <p>Instant airtime top-up for prepaid and postpaid connections across Grameenphone, Robi, Banglalink, Airtel, and Teletalk with quick-amount chips.</p>
-          </article>
-
-          <article class="feature-card--glass">
-            <div class="feature-icon-box feature-icon-box--orange">
-              <i class="fa-regular fa-file-lines"></i>
-            </div>
-            <h3>Utility Bill Settlement</h3>
-            <p>Conveniently pay electricity (DESCO, DPDC), water (Dhaka WASA), gas (Titas), and internet bills with verified transaction receipts.</p>
+            <h3>Airtime &amp; Utility Bills</h3>
+            <p>Recharge prepaid or postpaid numbers across GP, Robi, Banglalink, Airtel, and Teletalk, and settle DESCO, WASA, DPDC, or ISP bills.</p>
           </article>
 
           <article class="feature-card--glass">
             <div class="feature-icon-box feature-icon-box--blue">
               <i class="fa-solid fa-qrcode"></i>
             </div>
-            <h3>Contactless QR Payments</h3>
-            <p>Scan merchant and peer QR codes for instant contactless payment, or generate and download your personal receiving QR code with one click.</p>
-          </article>
-
-          <article class="feature-card--glass">
-            <div class="feature-icon-box feature-icon-box--pink">
-              <i class="fa-solid fa-users-viewfinder"></i>
-            </div>
-            <h3>Group Bill Splitter</h3>
-            <p>Calculate shared group expenses with tip controls, dispatch payment requests to contacts, and track notifications automatically.</p>
+            <h3>QR Pay &amp; Group Split</h3>
+            <p>Scan merchant or personal QR codes to pre-fill payments, share your own receiving QR image, and split group expenses evenly.</p>
           </article>
 
           <article class="feature-card--glass">
             <div class="feature-icon-box feature-icon-box--emerald">
               <i class="fa-solid fa-coins"></i>
             </div>
-            <h3>Global Inward Remittance</h3>
-            <p>Calculate foreign exchange rates from USD, GBP, EUR, SAR, AED, and MYR with Bangladesh Government's 2.5% Cash Incentive credited to your wallet.</p>
-          </article>
-          <article class="feature-card--glass">
-            <div class="feature-icon-box feature-icon-box--violet">
-              <i class="fa-solid fa-credit-card"></i>
-            </div>
-            <h3>Virtual 3D Platinum Card</h3>
-            <p>Interactive 3D contactless debit card with 15-second secure CVV reveal, one-tap instant freeze toggle, and granular online spending limits.</p>
+            <h3>Inward Remittance</h3>
+            <p>Calculate USD, GBP, EUR, SAR, AED, and MYR exchange payouts including the 2.5% government cash incentive before crediting your wallet.</p>
           </article>
 
           <article class="feature-card--glass">
             <div class="feature-icon-box feature-icon-box--orange">
-              <i class="fa-solid fa-vault"></i>
+              <i class="fa-solid fa-credit-card"></i>
             </div>
-            <h3>Multi-Goal Vaults &amp; 24K Gold</h3>
-            <p>Separate funds into dedicated savings vaults, monitor monthly budget burn with health gauges, and hold 99.9% pure fractional 24K digital gold.</p>
+            <h3>Virtual Card &amp; Vaults</h3>
+            <p>Control a flip-view virtual Visa card with freeze switches, spend caps, multi-goal savings vaults, and fractional 24K digital gold.</p>
           </article>
 
-          
           <article class="feature-card--glass">
-            <div class="feature-icon-box feature-icon-box--emerald">
+            <div class="feature-icon-box feature-icon-box--pink">
               <i class="fa-solid fa-mug-hot"></i>
             </div>
-            <h3>Payoo Café &amp; AI Artisan Drinks</h3>
-            <p>Explore an exclusive AI-crafted beverage collection, formulate custom drinks in the AI Barista Studio, and enjoy instant 1-tap checkout with live pickup vouchers.</p>
-          </article>
-          <article class="feature-card--glass">
-            <div class="feature-icon-box feature-icon-box--mint">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-            </div>
-            <h3>Payoo Intelligence AI Coach</h3>
-            <p>Conversational money mentor providing real-time ledger analysis, largest expense breakdowns, budget optimization advice, and financial health score.</p>
+            <h3>Rewards &amp; Partner Café</h3>
+            <p>Earn points on transactions, claim promo codes, customize specialty drinks from the Payoo Café menu, and generate pickup vouchers.</p>
           </article>
         </div>
       </section>
@@ -242,55 +208,55 @@
       <!-- How It Works Section -->
       <section id="how-it-works" class="landing-section" aria-labelledby="steps-title">
         <div class="landing-section__header">
-          <p class="eyebrow">SIMPLE ONBOARDING</p>
-          <h2 id="steps-title">Three steps to financial motion.</h2>
-          <p>Get started with Payoo in seconds with zero paperwork or delays.</p>
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2 id="steps-title">Up and running in under a minute.</h2>
+          <p>No registration forms or backend setup required to test the full wallet experience.</p>
         </div>
 
         <div class="steps-grid">
           <article class="step-card">
-            <span class="step-number">STEP 01</span>
-            <h3>Access Wallet</h3>
-            <p>Sign in using your mobile number and 4-digit PIN. New users can jump right in with 1-click sandbox credentials.</p>
+            <span class="step-number">01</span>
+            <h3>Sign in to Sandbox</h3>
+            <p>Click Auto-fill in the sign-in card to load the demo account (00000000000 / 0000) or enter any valid 11-digit number.</p>
           </article>
 
           <article class="step-card">
-            <span class="step-number">STEP 02</span>
-            <h3>Top Up Funds</h3>
-            <p>Add funds from City Bank, DBBL, BRAC Bank, IBBL, or any Visa/Mastercard debit card with instant settlement.</p>
+            <span class="step-number">02</span>
+            <h3>Add or Transfer Funds</h3>
+            <p>Top up from local bank channels, send money to contacts, split dinner bills, or test a remittance conversion.</p>
           </article>
 
           <article class="step-card">
-            <span class="step-number">STEP 03</span>
-            <h3>Transact & Track</h3>
-            <p>Send money, pay bills, split expenses, and inspect your dynamic 7-day spending flow and category breakdowns.</p>
+            <span class="step-number">03</span>
+            <h3>Inspect Insights &amp; Receipts</h3>
+            <p>Filter your ledger, review category spending breakdowns, print official statements, and export CSV or JSON backups.</p>
           </article>
         </div>
       </section>
 
-      <!-- Bank-Grade Security & Architecture Section -->
+      <!-- Security & Architecture Section -->
       <section id="security" class="landing-section" aria-labelledby="security-title">
         <div class="landing-section__header">
-          <p class="eyebrow">SECURITY FIRST</p>
-          <h2 id="security-title">Built with everyday peace of mind.</h2>
-          <p>Payoo is crafted with strict client-side isolation, data persistence, and zero surveillance tracking.</p>
+          <p class="eyebrow">ARCHITECTURE</p>
+          <h2 id="security-title">Private browser state, explicit confirmations.</h2>
+          <p>All account state is persisted locally in your browser without external tracking or backend dependencies.</p>
         </div>
 
         <div class="security-grid">
           <div class="security-pillar">
-            <i class="fa-solid fa-shield-halved"></i>
-            <h4>Encrypted Sandbox</h4>
-            <p>All demo data, transaction history, contacts, and balances reside safely in your browser's private local storage.</p>
+            <i class="fa-solid fa-database"></i>
+            <h4>Local Persistence</h4>
+            <p>Balances, savings vaults, custom drink orders, and history reside locally under localStorage with 1-click JSON export and reset.</p>
           </div>
           <div class="security-pillar">
             <i class="fa-solid fa-key"></i>
-            <h4>PIN Authorization</h4>
-            <p>Every transaction, transfer, withdrawal, and recharge requires strict 4-digit PIN validation before execution.</p>
+            <h4>PIN Confirmation</h4>
+            <p>Every outgoing transfer, bill payment, cash-out, and vault movement verifies your 4-digit security PIN before mutating balance.</p>
           </div>
           <div class="security-pillar">
-            <i class="fa-solid fa-user-lock"></i>
-            <h4>Zero Telemetry</h4>
-            <p>No third-party trackers, pixel cookies, or external surveillance. Pure, lightning-fast client-side performance.</p>
+            <i class="fa-solid fa-lock"></i>
+            <h4>Screen Lock &amp; Card Controls</h4>
+            <p>Includes a full-screen lock keypad, timed 15-second CVV masking, card freeze overlay, and spend limit enforcement.</p>
           </div>
         </div>
       </section>
@@ -298,29 +264,29 @@
       <!-- FAQ Section -->
       <section id="faq" class="landing-section" aria-labelledby="faq-title">
         <div class="landing-section__header">
-          <p class="eyebrow">COMMON QUESTIONS</p>
-          <h2 id="faq-title">Frequently asked questions.</h2>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Common questions.</h2>
         </div>
 
         <div class="faq-grid">
           <details class="faq-item" open>
-            <summary>How do I sign in to the live demo?</summary>
-            <p>Use the demo mobile number <strong>00000000000</strong> and PIN <strong>0000</strong>. You can also simply click the <strong>Auto-fill</strong> badge to populate credentials in one tap, or enter any valid 11-digit Bangladeshi mobile number.</p>
+            <summary>How do I sign in to the demo wallet?</summary>
+            <p>Use mobile number <strong>00000000000</strong> and PIN <strong>0000</strong>, or click the <strong>Auto-fill</strong> box inside the sign-in panel. You can also change your PIN later from Profile settings.</p>
           </details>
 
           <details class="faq-item">
-            <summary>Is real money required to test transactions?</summary>
-            <p>No. Payoo is a frontend portfolio demonstration project. All balances, bank accounts, and transactions are simulated client-side using localStorage.</p>
+            <summary>Are real bank accounts or payments involved?</summary>
+            <p>No. This is an interactive frontend banking simulation. All balances, card numbers, and transactions stay strictly inside your browser's localStorage.</p>
           </details>
 
           <details class="faq-item">
-            <summary>How do I toggle Dark Mode or use the Command Palette?</summary>
-            <p>Inside the wallet dashboard, press <strong>Alt + T</strong> or click the theme icon in the topbar to toggle Dark Mode. Press <strong>Ctrl + K</strong> (or <strong>Cmd + K</strong>) to open the Omnibox Command Palette.</p>
+            <summary>What keyboard shortcuts work inside the dashboard?</summary>
+            <p>Press <strong>Ctrl + K</strong> (or <strong>Cmd + K</strong> on Mac) to open the quick search palette, <strong>Alt + T</strong> to switch between Light and Dark themes, and <strong>Esc</strong> to close dialogs.</p>
           </details>
 
           <details class="faq-item">
-            <summary>How do I reset my demo balance and history?</summary>
-            <p>Inside the wallet dashboard, open the Account Profile modal (top right avatar) and click <strong>Reset Demo Data</strong>, or use the <strong>Clear</strong> button in the transaction activity feed.</p>
+            <summary>How do I reset my demo balance and transactions?</summary>
+            <p>Click your avatar in the top-right corner of the dashboard to open Account Profile, then choose <strong>Reset Demo Data to Default</strong>.</p>
           </details>
         </div>
       </section>
@@ -333,23 +299,20 @@
             <span>pay<span>oo</span></span>
           </a>
           <div style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.7);">
-            Demo Access: <strong>00000000000</strong> · PIN: <strong>0000</strong> · Voucher: <strong>PAYOO100</strong>
+            Demo Account: <strong>00000000000</strong> · PIN: <strong>0000</strong> · Bonus Code: <strong>PAYOO100</strong>
           </div>
         </div>
         <div class="landing-footer__bottom">
-          <span>© 2026 Payoo Mobile Bank Experience. Built for educational and portfolio demonstration.</span>
-          <span>Designed with Three.js & WebGL</span>
+          <span>Payoo Mobile Bank — Frontend Fintech Demo</span>
+          <span>Built with HTML, CSS &amp; Vanilla JavaScript</span>
         </div>
       </footer>
     </div>
 
-    <!-- Notification Toast Region -->
     <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- 3D Ambient Visual Engine Script -->
-    <script src="./script/landing-3d.js"></script>
-    <!-- Core Application Logic Script -->
-    <script src="./script/app.js"></script>
+    <script defer src="./script/landing-3d.js"></script>
+    <script defer src="./script/app.js"></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
