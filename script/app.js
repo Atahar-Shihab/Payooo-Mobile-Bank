@@ -133,10 +133,11 @@
     goldMarketPrice: 11850,
     redeemed: false,
     theme: "light",
-    pin: "0000",
+    pin: "1111",
+    demoRevision: 2,
     virtualCard: {
       number: "4532 8891 7623 9184",
-      holder: "SHIHAB ATAHAR",
+      holder: "DEMO USER",
       expiry: "10/29",
       cvv: "782",
       frozen: false,
@@ -203,15 +204,21 @@
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (!stored) return structuredClone(INITIAL_STATE);
+      const virtualCard = stored.virtualCard ? { ...INITIAL_STATE.virtualCard, ...stored.virtualCard } : structuredClone(INITIAL_STATE.virtualCard);
+      const needsDemoUpgrade = (Number(stored.demoRevision) || 1) < 2;
+      if (needsDemoUpgrade) {
+        virtualCard.holder = INITIAL_STATE.virtualCard.holder;
+      }
       return {
         ...INITIAL_STATE,
         ...stored,
-        pin: stored.pin || INITIAL_STATE.pin,
+        demoRevision: 2,
+        pin: needsDemoUpgrade && (!stored.pin || stored.pin === "0000") ? INITIAL_STATE.pin : (stored.pin || INITIAL_STATE.pin),
         theme: stored.theme || INITIAL_STATE.theme,
         monthlyBudget: Number(stored.monthlyBudget) || INITIAL_STATE.monthlyBudget,
         goldGrams: typeof stored.goldGrams === "number" ? stored.goldGrams : INITIAL_STATE.goldGrams,
         goldMarketPrice: Number(stored.goldMarketPrice) || INITIAL_STATE.goldMarketPrice,
-        virtualCard: stored.virtualCard ? { ...INITIAL_STATE.virtualCard, ...stored.virtualCard } : structuredClone(INITIAL_STATE.virtualCard),
+        virtualCard,
         vaults: Array.isArray(stored.vaults) && stored.vaults.length ? stored.vaults : structuredClone(INITIAL_STATE.vaults),
         contacts: Array.isArray(stored.contacts) ? stored.contacts : INITIAL_STATE.contacts,
         rewardPoints: typeof stored.rewardPoints === "number" ? stored.rewardPoints : INITIAL_STATE.rewardPoints,
@@ -232,10 +239,10 @@
 
   const storeState = (state) => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
-  const isPin = (value, expected = "0000") => String(value).trim() === String(expected).trim();
+  const isPin = (value, expected = "1111") => String(value).trim() === String(expected).trim();
   const isPhone = (value) => {
     const val = String(value).trim();
-    return /^01\d{9}$/.test(val) || val === "00000000000";
+    return /^01\d{9}$/.test(val) || val === "11111111111";
   };
   const isAccount = (value) => /^\d{8,18}$/.test(String(value).trim());
 
@@ -393,8 +400,8 @@
         const numInput = document.querySelector("#input-number");
         const pinInput = document.querySelector("#input-pin");
         if (numInput && pinInput) {
-          numInput.value = "00000000000";
-          pinInput.value = "0000";
+          numInput.value = "11111111111";
+          pinInput.value = "1111";
           toast("Demo credentials filled! Click 'Sign in' to continue.");
         }
       };
@@ -414,7 +421,7 @@
       const pin = String(data.get("pin") || "").trim();
 
       const currentState = getState();
-      const validPin = currentState.pin || "0000";
+      const validPin = currentState.pin || "1111";
 
       if (!isPhone(mobile) || !isPin(pin, validPin)) {
         toast(`Please enter a valid mobile number and PIN (${validPin}).`, "error");
@@ -433,7 +440,7 @@
     const params = new URLSearchParams(window.location.search);
     if (params.get("demo") === "true" || params.get("demo") === "1" || !sessionStorage.getItem(SESSION_KEY)) {
       sessionStorage.setItem(SESSION_KEY, "active");
-      sessionStorage.setItem(USER_MOBILE_KEY, "00000000000");
+      sessionStorage.setItem(USER_MOBILE_KEY, "11111111111");
     }
 
     let state = getState();
@@ -445,8 +452,12 @@
     let activePeriod = "all";
     let previousBalance = state.balance;
 
-    const userMobile = sessionStorage.getItem(USER_MOBILE_KEY) || "01700000000";
-    const userInitials = userMobile === "00000000000" ? "AS" : userMobile.slice(-2);
+    const storedMobile = sessionStorage.getItem(USER_MOBILE_KEY);
+    const userMobile = !storedMobile || storedMobile === "00000000000" ? "11111111111" : storedMobile;
+    if (storedMobile === "00000000000") {
+      sessionStorage.setItem(USER_MOBILE_KEY, "11111111111");
+    }
+    const userInitials = userMobile === "11111111111" ? "DU" : userMobile.slice(-2);
 
     // Apply Saved Theme
     const applyTheme = (theme) => {
@@ -508,7 +519,7 @@
       const pageHeading = document.querySelector("#page-heading");
       if (!pageHeading) return;
       if (view === "overview") {
-        pageHeading.textContent = `${getGreeting()}, Shihab`;
+        pageHeading.textContent = `${getGreeting()}, Demo`;
       } else {
         const titles = {
           activity: "Transactions",
@@ -1080,7 +1091,7 @@
           <form id="transaction-form" class="modal-form" data-type="${type}">
             ${template.fields.replace(/{{recipient}}/g, safe(recipient))}
             <label>4-digit PIN
-              <input name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter PIN (${state.pin || "0000"})" required />
+              <input name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter PIN (${state.pin || "1111"})" required />
             </label>
             <button class="button button--primary" type="submit">Confirm & Transact <i class="fa-solid fa-arrow-right"></i></button>
           </form>
@@ -1126,7 +1137,7 @@
         event.preventDefault();
         const data = Object.fromEntries(new FormData(form));
 
-        const requiredPin = state.pin || "0000";
+        const requiredPin = state.pin || "1111";
         if (!isPin(data.pin, requiredPin)) {
           toast(`Incorrect PIN. Please enter your 4-digit PIN (${requiredPin}).`, "error");
           return;
@@ -1301,7 +1312,7 @@
         <div class="profile-hero">
           <span class="profile-avatar-lg">${safe(userInitials)}</span>
           <div>
-            <h3>Shihab Atahar</h3>
+            <h3>Demo User</h3>
             <p>+880 ${safe(userMobile)}</p>
             <span class="profile-badge"><i class="fa-solid fa-circle-check"></i> KYC Verified · Tier 2</span>
           </div>
@@ -1411,12 +1422,12 @@
       const phoneEl = document.querySelector("#qr-phone");
       const avatarEl = document.querySelector("#qr-avatar");
 
-      if (nameEl) nameEl.textContent = "Shihab Atahar";
+      if (nameEl) nameEl.textContent = "Demo User";
       if (phoneEl) phoneEl.textContent = `+880 ${userMobile}`;
       if (avatarEl) avatarEl.textContent = userInitials;
 
       if (qrContainer) {
-        const qrPayload = `payoo://pay?to=${userMobile}&name=Shihab+Atahar`;
+        const qrPayload = `payoo://pay?to=${userMobile}&name=Demo+User`;
         qrContainer.innerHTML = generateQRSvg(qrPayload, 190);
       }
 
@@ -1802,7 +1813,7 @@
         const newPin = String(data.get("newPin") || "").trim();
         const confirmPin = String(data.get("confirmPin") || "").trim();
 
-        const expected = state.pin || "0000";
+        const expected = state.pin || "1111";
         if (!isPin(currentPin, expected)) {
           toast("Current PIN is incorrect.", "error");
           return;
@@ -2578,7 +2589,7 @@
 
       document.querySelector("#ai-coach-btn")?.addEventListener("click", () => {
         if (chatBody && chatBody.children.length === 0) {
-          appendMsg("bot", `Hi Shihab — your wallet currently holds <strong>৳${money(state.balance)}</strong> across <strong>${state.vaults.length} vaults</strong>. Pick a quick topic below or ask about your balance or expenses.`);
+          appendMsg("bot", `Hi Demo — your wallet currently holds <strong>৳${money(state.balance)}</strong> across <strong>${state.vaults.length} vaults</strong>. Pick a quick topic below or ask about your balance or expenses.`);
         }
         if (typeof aiDialog.showModal === "function") aiDialog.showModal();
         else aiDialog.setAttribute("open", "");
@@ -2647,7 +2658,7 @@
           <div class="statement-meta-grid">
             <div class="statement-meta-block">
               <p>ACCOUNT HOLDER</p>
-              <strong>Shihab Atahar</strong>
+              <strong>Demo User</strong>
               <div style="color: #6a6784; font-size: 0.8rem;">Mobile: +880 ${safe(userMobile)}</div>
               <div style="color: #6a6784; font-size: 0.8rem;">Status: Verified Demo Account</div>
             </div>
@@ -2758,7 +2769,7 @@
           updateDots();
 
           if (enteredPin.length === 4) {
-            if (enteredPin === state.pin || enteredPin === "0000") {
+            if (enteredPin === state.pin || enteredPin === "1111") {
               unlock();
             } else {
               overlay.classList.add("lock-shake");
@@ -2767,7 +2778,7 @@
                 enteredPin = "";
                 updateDots();
               }, 350);
-              toast("Incorrect PIN. Try 0000.", "error");
+              toast("Incorrect PIN. Try 1111.", "error");
             }
           }
         }
