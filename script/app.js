@@ -132,7 +132,6 @@
     goldGrams: 1.25,
     goldMarketPrice: 11850,
     redeemed: false,
-    soundEnabled: true,
     theme: "light",
     pin: "0000",
     virtualCard: {
@@ -262,115 +261,6 @@
     }
   };
 
-  // Smooth easing number animation for balances
-  const animateNumber = (element, start, end, duration = 650, prefix = "", suffix = "") => {
-    if (!element) return;
-    const s = Number(start) || 0;
-    const e = Number(end) || 0;
-    if (Math.abs(s - e) < 0.01) {
-      element.textContent = `${prefix}${money(e)}${suffix}`;
-      return;
-    }
-    const startTime = performance.now();
-    const step = (now) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 3);
-      const val = s + (e - s) * ease;
-      element.textContent = `${prefix}${money(val)}${suffix}`;
-      if (progress < 1) requestAnimationFrame(step);
-      else element.textContent = `${prefix}${money(e)}${suffix}`;
-    };
-    requestAnimationFrame(step);
-  };
-
-  const playSound = (kind, enabled = true) => {
-    if (!enabled) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      if (ctx.state === "suspended") {
-        ctx.resume();
-      }
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      if (kind === "success") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(523.25, now); // C5
-        osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
-        osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.4);
-      } else if (kind === "tap") {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(440, now);
-        gain.gain.setValueAtTime(0.04, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.06);
-      } else if (kind === "beep") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, now);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.12);
-      } else if (kind === "card-flip") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(320, now);
-        osc.frequency.exponentialRampToValueAtTime(640, now + 0.08);
-        gain.gain.setValueAtTime(0.07, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.15);
-      } else if (kind === "freeze") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(1046.5, now);
-        osc.frequency.exponentialRampToValueAtTime(440, now + 0.35);
-        gain.gain.setValueAtTime(0.1, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.35);
-      } else if (kind === "gold") {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(1318.5, now); // E6
-        osc.frequency.setValueAtTime(1567.98, now + 0.08); // G6
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.3);
-      } else if (kind === "error") {
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(150, now);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.2);
-      }
-    } catch {
-      // Audio policy safe
-    }
-  };
-
   const toast = (message, kind = "success") => {
     const region = document.querySelector("#toast-region");
     if (!region) return;
@@ -379,62 +269,6 @@
     notification.innerHTML = `<i class="fa-solid ${kind === "success" ? "fa-circle-check" : "fa-circle-exclamation"}"></i><span>${safe(message)}</span>`;
     region.append(notification);
     setTimeout(() => notification.remove(), 3600);
-  };
-
-  // Lightweight Zero-Dependency Canvas Confetti Particle FX
-  const triggerConfetti = (count = 65) => {
-    const canvas = document.querySelector("#confetti-canvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const colors = ["#6955f6", "#29dfb2", "#ffd066", "#ff7399", "#38bdf8", "#ffffff"];
-    const pieces = Array.from({ length: count }, () => ({
-      x: canvas.width * 0.5 + (Math.random() - 0.5) * 240,
-      y: canvas.height * 0.38,
-      w: Math.random() * 8 + 5,
-      h: Math.random() * 8 + 5,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      vx: (Math.random() - 0.5) * 14,
-      vy: Math.random() * -10 - 4,
-      gravity: 0.34,
-      rotation: Math.random() * 360,
-      vRot: (Math.random() - 0.5) * 12,
-      alpha: 1
-    }));
-
-    let animId;
-    const render = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      let alive = false;
-      pieces.forEach((p) => {
-        p.x += p.vx;
-        p.vy += p.gravity;
-        p.y += p.vy;
-        p.rotation += p.vRot;
-        p.alpha -= 0.009;
-        if (p.alpha > 0) {
-          alive = true;
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rotation * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        }
-      });
-      if (alive) {
-        animId = requestAnimationFrame(render);
-      } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        cancelAnimationFrame(animId);
-      }
-    };
-    render();
   };
 
 
@@ -535,80 +369,6 @@
   function initLogin() {
     const form = document.querySelector("#login-form");
     if (!form) return;
-
-
-    // Landing Background Mode Switcher (Ambient Video / 3D Card / Solid Dark)
-    const atmosphereBtn = document.querySelector("#atmosphere-toggle-btn");
-    const atmosphereLabel = document.querySelector("#atmosphere-label");
-    const videoContainer = document.querySelector("#cinematic-bg-container");
-    const cinematicCanvas = document.querySelector("#cinematic-canvas") || document.querySelector("#cinematic-canvas-container");
-
-    if (atmosphereBtn) {
-      const ATMOSPHERES = [
-        { id: "video", label: "Ambient Video" },
-        { id: "mesh", label: "3D Card" },
-        { id: "obsidian", label: "Solid Dark" }
-      ];
-
-      const applyAtmosphere = (mode, notify = false) => {
-        if (mode === "video") {
-          if (videoContainer) {
-            videoContainer.style.display = "block";
-            videoContainer.style.opacity = "1";
-          }
-          if (cinematicCanvas) {
-            cinematicCanvas.style.display = "block";
-            cinematicCanvas.style.opacity = "0.28";
-          }
-        } else if (mode === "mesh") {
-          if (videoContainer) {
-            videoContainer.style.opacity = "0";
-            setTimeout(() => {
-              if (localStorage.getItem("payoo_landing_atmosphere") === "mesh" && videoContainer) {
-                videoContainer.style.display = "none";
-              }
-            }, 350);
-          }
-          if (cinematicCanvas) {
-            cinematicCanvas.style.display = "block";
-            cinematicCanvas.style.opacity = "1";
-          }
-        } else {
-          if (videoContainer) {
-            videoContainer.style.opacity = "0";
-            setTimeout(() => {
-              if (localStorage.getItem("payoo_landing_atmosphere") === "obsidian" && videoContainer) {
-                videoContainer.style.display = "none";
-              }
-            }, 350);
-          }
-          if (cinematicCanvas) {
-            cinematicCanvas.style.opacity = "0";
-          }
-        }
-
-        if (atmosphereLabel) {
-          const match = ATMOSPHERES.find((a) => a.id === mode) || ATMOSPHERES[0];
-          atmosphereLabel.textContent = match.label;
-        }
-
-        localStorage.setItem("payoo_landing_atmosphere", mode);
-        if (notify) {
-          const match = ATMOSPHERES.find((a) => a.id === mode) || ATMOSPHERES[0];
-          toast(`Background set to ${match.label}`);
-        }
-      };
-
-      const savedAtmosphere = localStorage.getItem("payoo_landing_atmosphere") || "video";
-      applyAtmosphere(savedAtmosphere, false);
-
-      atmosphereBtn.addEventListener("click", () => {
-        const current = localStorage.getItem("payoo_landing_atmosphere") || "video";
-        const curIdx = ATMOSPHERES.findIndex((a) => a.id === current);
-        const nextIdx = (curIdx + 1) % ATMOSPHERES.length;
-        applyAtmosphere(ATMOSPHERES[nextIdx].id, true);
-      });
-    }
 
     const sessionActive = sessionStorage.getItem(SESSION_KEY) === "active";
     const sessionBanner = document.querySelector("#active-session-banner");
@@ -761,18 +521,12 @@
       }
     };
 
-    // Render balance with smooth animation
-    const renderBalance = (animated = true) => {
+    // Render balance
+    const renderBalance = () => {
       const balanceEl = document.querySelector("#balance");
       if (balanceEl) {
-        if (!balanceVisible) {
-          balanceEl.textContent = "••••••••";
-        } else if (animated) {
-          animateNumber(balanceEl, previousBalance, state.balance, 500);
-          previousBalance = state.balance;
-        } else {
-          balanceEl.textContent = money(state.balance);
-        }
+        balanceEl.textContent = balanceVisible ? money(state.balance) : "••••••••";
+        previousBalance = state.balance;
       }
       const maskEl = document.querySelector("#account-mask");
       if (maskEl) {
@@ -1099,7 +853,6 @@
         read: false
       });
 
-      playSound("success", state.soundEnabled);
       save();
     };
 
@@ -1319,7 +1072,6 @@
       const template = transactionTemplates[type];
       if (!template) return;
 
-      playSound("tap", state.soundEnabled);
       transactionModalStep.textContent = "SECURE TRANSACTION";
       transactionModalContent.innerHTML = `
         <div class="modal-content">
@@ -1499,7 +1251,6 @@
     // Open receipt modal
     const openReceipt = (tx) => {
       if (!receiptModal || !receiptContent) return;
-      playSound("tap", state.soundEnabled);
       const isPositive = tx.direction > 0;
       const meta = TYPE_META[tx.type] || TYPE_META.transfer;
 
@@ -1542,10 +1293,9 @@
       else receiptModal.setAttribute("open", "");
     };
 
-    // Open Profile Modal with Theme, PIN change, & Backup
+    // Open Profile Modal with Theme, Screen Lock, PIN change, & Backup
     const openProfile = () => {
       if (!profileModal || !profileContent) return;
-      playSound("tap", state.soundEnabled);
 
       profileContent.innerHTML = `
         <div class="profile-hero">
@@ -1568,11 +1318,10 @@
         </div>
         <div class="profile-settings">
           <div class="setting-row">
-            <span>Audio Sound Effects</span>
-            <label class="switch">
-              <input type="checkbox" id="sound-toggle" ${state.soundEnabled ? "checked" : ""} />
-              <span class="slider"></span>
-            </label>
+            <span>Screen Lock</span>
+            <button id="profile-lock-screen-btn" class="subtle-button" type="button">
+              <i class="fa-solid fa-lock"></i> Lock screen
+            </button>
           </div>
           <div class="setting-row">
             <span>Interface Dark Mode</span>
@@ -1601,10 +1350,9 @@
         </div>
       `;
 
-      document.querySelector("#sound-toggle")?.addEventListener("change", (e) => {
-        state.soundEnabled = e.target.checked;
-        save();
-        toast(`Sound effects ${state.soundEnabled ? "enabled" : "disabled"}.`);
+      document.querySelector("#profile-lock-screen-btn")?.addEventListener("click", () => {
+        profileModal.close();
+        document.querySelector("#lock-wallet-btn")?.click();
       });
 
       document.querySelector("#profile-theme-btn")?.addEventListener("click", () => {
@@ -1648,7 +1396,6 @@
     // Open Change PIN Modal
     const openChangePin = () => {
       if (!pinModal) return;
-      playSound("tap", state.soundEnabled);
       const form = document.querySelector("#change-pin-form");
       if (form) form.reset();
       if (typeof pinModal.showModal === "function") pinModal.showModal();
@@ -1658,7 +1405,6 @@
     // Open My Personal QR Code Modal
     const openMyQR = () => {
       if (!qrModal) return;
-      playSound("tap", state.soundEnabled);
 
       const qrContainer = document.querySelector("#qr-canvas-container");
       const nameEl = document.querySelector("#qr-name");
@@ -1681,7 +1427,6 @@
     // Open Scan to Pay Modal
     const openScanQR = () => {
       if (!scanQrModal) return;
-      playSound("tap", state.soundEnabled);
       if (typeof scanQrModal.showModal === "function") scanQrModal.showModal();
       else scanQrModal.setAttribute("open", "");
     };
@@ -1689,7 +1434,6 @@
     // Open Split Bill Modal
     const openSplitBill = () => {
       if (!splitBillModal) return;
-      playSound("tap", state.soundEnabled);
 
       let peopleCount = 3;
       const countDisplay = document.querySelector("#split-count-display");
@@ -1754,7 +1498,6 @@
     // Open Command Palette (Ctrl+K)
     const openCommandPalette = () => {
       if (!commandPaletteModal) return;
-      playSound("tap", state.soundEnabled);
 
       const searchInput = document.querySelector("#palette-search");
       const resultsContainer = document.querySelector("#palette-results");
@@ -1775,7 +1518,6 @@
         { id: "craft-drink", title: "Custom Drink Builder", desc: "Save a custom drink recipe to menu", icon: "fa-sliders", group: "Lifestyle", run: () => openAiCrafterStudio() },
         { id: "order-matcha", title: "Order: Uji Ceremonial Matcha", desc: "৳280 · First-harvest Uji green tea & oat milk", icon: "fa-leaf", group: "Lifestyle", run: () => handleOrderDrink("uji-matcha") },
         { id: "order-coldbrew", title: "Order: Single-Origin Cold Brew", desc: "৳260 · 18-hour Ethiopian cold brew", icon: "fa-mug-hot", group: "Lifestyle", run: () => handleOrderDrink("nitro-coldbrew") },
-        { id: "video-bg", title: "Toggle Ambient Video Background", desc: "Switch subtle dashboard video backdrop", icon: "fa-film", group: "Preferences", run: () => toggleDashboardVideo() },
         { id: "nav-overview", title: "Navigate: Overview", desc: "Wallet balance & summary", icon: "fa-house", group: "Navigation", run: () => navigate("overview") },
         { id: "nav-activity", title: "Navigate: Transactions", desc: "Transaction ledger & receipts", icon: "fa-arrow-right-arrow-left", group: "Navigation", run: () => navigate("activity") },
         { id: "nav-insights", title: "Navigate: Insights", desc: "Weekly spend & categories", icon: "fa-chart-pie", group: "Navigation", run: () => navigate("insights") },
@@ -1787,7 +1529,7 @@
         { id: "statement", title: "Official Account Statement", desc: "View formal bank statement & print PDF", icon: "fa-file-invoice", group: "Preferences", run: () => document.querySelector("#view-statement-btn")?.click() },
         { id: "nav-cards", title: "Navigate: Cards & Security", desc: "Virtual Platinum Card & controls", icon: "fa-credit-card", group: "Navigation", run: () => navigate("cards") },
         { id: "nav-vaults", title: "Navigate: Vaults & Gold", desc: "Savings goals, budget & 24K gold", icon: "fa-vault", group: "Navigation", run: () => navigate("vaults") },
-        { id: "flip-card", title: "Flip Virtual Card (3D)", desc: "Inspect CVV and magnetic stripe", icon: "fa-arrows-rotate", group: "Cards", run: () => { navigate("cards"); setTimeout(toggleCardFlip, 150); } },
+        { id: "flip-card", title: "Inspect Virtual Card (Front / Back)", desc: "View CVV and security strip", icon: "fa-repeat", group: "Cards", run: () => { navigate("cards"); toggleCardFlip(); } },
         { id: "freeze-card", title: "Freeze / Unfreeze Card", desc: "Instantly pause card transactions", icon: "fa-snowflake", group: "Cards", run: () => { const sw = document.querySelector("#card-freeze-toggle"); if (sw) { sw.checked = !sw.checked; sw.dispatchEvent(new Event("change")); } } },
         { id: "new-vault", title: "Create Savings Vault", desc: "Start a new savings goal target", icon: "fa-piggy-bank", group: "Vaults", run: () => document.querySelector("#create-vault-btn")?.click() },
         { id: "gold-trade", title: "Payoo 24K Digital Gold", desc: "Buy or sell fractional gold", icon: "fa-coins", group: "Vaults", run: () => openGoldTrade("buy") },
@@ -1874,7 +1616,6 @@
     // Open Notifications
     const openNotifications = () => {
       if (!notificationModal) return;
-      playSound("tap", state.soundEnabled);
       renderNotifications();
       if (typeof notificationModal.showModal === "function") notificationModal.showModal();
       else notificationModal.setAttribute("open", "");
@@ -1883,7 +1624,6 @@
     // Open Add Contact Modal
     const openAddContact = () => {
       if (!contactModal) return;
-      playSound("tap", state.soundEnabled);
       const form = document.querySelector("#add-contact-form");
       if (form) form.reset();
       if (typeof contactModal.showModal === "function") contactModal.showModal();
@@ -2119,7 +1859,6 @@
           });
         });
 
-        playSound("success", state.soundEnabled);
         save();
         splitBillModal?.close();
         toast(`Split requests for ৳${money(perPerson)} dispatched to ${checkedContacts.length} contacts!`);
@@ -2167,7 +1906,6 @@
       pill.addEventListener("click", () => {
         const merchant = pill.dataset.merchant;
         const phone = pill.dataset.phone;
-        playSound("beep", state.soundEnabled);
         toast(`Scanned merchant: ${merchant}`);
         scanQrModal?.close();
         setTimeout(() => {
@@ -2346,13 +2084,17 @@
       if (freezeOverlay) freezeOverlay.classList.toggle("hidden", !card.frozen);
     };
 
-    // 3D Flip Card
+    // Toggle Front / Back of Virtual Card
     const virtualCardEl = document.querySelector("#virtual-card");
     const flipCardBtn = document.querySelector("#flip-card-btn");
     const toggleCardFlip = () => {
       if (!virtualCardEl) return;
-      playSound("card-flip", state.soundEnabled);
-      virtualCardEl.classList.toggle("is-flipped");
+      const flipped = virtualCardEl.classList.toggle("is-flipped");
+      if (flipCardBtn) {
+        flipCardBtn.innerHTML = flipped
+          ? '<i class="fa-solid fa-repeat"></i> Show Card Front'
+          : '<i class="fa-solid fa-repeat"></i> Show Card Back';
+      }
     };
     virtualCardEl?.addEventListener("click", (e) => {
       if (e.target.closest("button") || e.target.closest(".subtle-button")) return;
@@ -2366,7 +2108,6 @@
       const cvvDisplay = document.querySelector("#card-cvv-display");
       const btn = document.querySelector("#reveal-cvv-btn");
       if (!cvvDisplay) return;
-      playSound("tap", state.soundEnabled);
 
       if (cvvTimer) {
         clearInterval(cvvTimer);
@@ -2397,7 +2138,6 @@
     document.querySelector("#copy-card-num-btn")?.addEventListener("click", (e) => {
       e.stopPropagation();
       navigator.clipboard?.writeText(state.virtualCard.number.replace(/\s+/g, ""));
-      playSound("tap", state.soundEnabled);
       toast("Virtual Card Number copied to clipboard!");
     });
 
@@ -2407,10 +2147,8 @@
       save();
       renderVirtualCard();
       if (state.virtualCard.frozen) {
-        playSound("freeze", state.soundEnabled);
         toast("Virtual card frozen. All card transactions paused.");
       } else {
-        playSound("tap", state.soundEnabled);
         toast("Virtual card unfrozen. Ready for payments.");
       }
     });
@@ -2419,7 +2157,6 @@
     document.querySelector("#card-online-toggle")?.addEventListener("change", (e) => {
       state.virtualCard.onlineActive = e.target.checked;
       save();
-      playSound("tap", state.soundEnabled);
       toast(`Online e-commerce ${state.virtualCard.onlineActive ? "enabled" : "disabled"}.`);
     });
 
@@ -2427,7 +2164,6 @@
     document.querySelector("#card-intl-toggle")?.addEventListener("change", (e) => {
       state.virtualCard.intlActive = e.target.checked;
       save();
-      playSound("tap", state.soundEnabled);
       toast(`International roaming ${state.virtualCard.intlActive ? "enabled" : "disabled"}.`);
     });
 
@@ -2446,14 +2182,11 @@
       state.virtualCard.cvv = String(Math.floor(100 + Math.random() * 900));
       save();
       renderVirtualCard();
-      playSound("success", state.soundEnabled);
-      triggerConfetti(45);
       toast("New Virtual Platinum Card credentials issued!");
     });
 
     // View Card PIN
     document.querySelector("#card-export-pin-btn")?.addEventListener("click", () => {
-      playSound("tap", state.soundEnabled);
       toast(`Your 4-digit Card ATM/POS PIN is: ${state.pin}`);
     });
 
@@ -2548,7 +2281,6 @@
       const vault = state.vaults.find((v) => v.id === vaultId);
       if (!vault || !vaultActionModal) return;
 
-      playSound("tap", state.soundEnabled);
       document.querySelector("#vault-action-id").value = vaultId;
       document.querySelector("#vault-action-type").value = actionType;
       document.querySelector("#vault-action-title").textContent = actionType === "deposit" ? `Deposit to ${vault.name}` : `Withdraw from ${vault.name}`;
@@ -2576,7 +2308,6 @@
       const pin = document.querySelector("#vault-action-pin").value;
 
       if (!isPin(pin, state.pin)) {
-        playSound("error", state.soundEnabled);
         toast("Incorrect 4-digit PIN.", "error");
         return;
       }
@@ -2586,26 +2317,21 @@
 
       if (actionType === "deposit") {
         if (state.balance < amount) {
-          playSound("error", state.soundEnabled);
           toast("Insufficient wallet balance for this deposit.", "error");
           return;
         }
         state.balance -= amount;
         vault.saved += amount;
         addTransaction("goal", amount, `Deposited to ${vault.name}`);
-        playSound("success", state.soundEnabled);
-        triggerConfetti(50);
         toast(`৳${money(amount)} deposited into ${vault.name}!`);
       } else {
         if (vault.saved < amount) {
-          playSound("error", state.soundEnabled);
           toast("Vault balance is lower than withdrawal amount.", "error");
           return;
         }
         vault.saved -= amount;
         state.balance += amount;
         addTransaction("goal-withdraw", amount, `Withdrawn from ${vault.name}`);
-        playSound("success", state.soundEnabled);
         toast(`৳${money(amount)} withdrawn from ${vault.name} into wallet!`);
       }
 
@@ -2620,7 +2346,6 @@
     // New Vault Modal
     const newVaultModal = document.querySelector("#new-vault-modal");
     document.querySelector("#create-vault-btn")?.addEventListener("click", () => {
-      playSound("tap", state.soundEnabled);
       document.querySelector("#new-vault-form")?.reset();
       if (typeof newVaultModal.showModal === "function") newVaultModal.showModal();
       else newVaultModal.setAttribute("open", "");
@@ -2636,7 +2361,6 @@
       const icon = document.querySelector("#new-vault-icon").value;
 
       if (initial > 0 && state.balance < initial) {
-        playSound("error", state.soundEnabled);
         toast("Insufficient wallet balance for initial deposit.", "error");
         return;
       }
@@ -2663,8 +2387,6 @@
       renderBudget();
       renderFinancialHealthScore();
       newVaultModal?.close();
-      playSound("success", state.soundEnabled);
-      triggerConfetti(60);
       toast(`Savings vault "${name}" created successfully!`);
     });
 
@@ -2687,17 +2409,9 @@
       if (bdtEl) bdtEl.textContent = `৳${money(portfolioVal)}`;
     };
 
-    // Subtle market tick
-    setInterval(() => {
-      const delta = (Math.random() - 0.49) * 15;
-      state.goldMarketPrice = Math.max(10000, Math.round(state.goldMarketPrice + delta));
-      renderGold();
-    }, 12000);
-
     const goldTradeModal = document.querySelector("#gold-trade-modal");
     const openGoldTrade = (mode = "buy") => {
       if (!goldTradeModal) return;
-      playSound("tap", state.soundEnabled);
       document.querySelector("#gold-trade-mode").value = mode;
       document.querySelector("#gold-trade-title").textContent = mode === "buy" ? "Buy 24K Digital Gold" : "Sell 24K Digital Gold";
       document.querySelector("#gold-input-label").childNodes[0].textContent = mode === "buy" ? "Amount in BDT (৳)" : "Weight to Sell in Grams (g)";
@@ -2741,14 +2455,12 @@
       const pin = document.querySelector("#gold-trade-pin").value;
 
       if (!isPin(pin, state.pin)) {
-        playSound("error", state.soundEnabled);
         toast("Incorrect 4-digit PIN.", "error");
         return;
       }
 
       if (mode === "buy") {
         if (state.balance < inputVal) {
-          playSound("error", state.soundEnabled);
           toast("Insufficient wallet balance to buy gold.", "error");
           return;
         }
@@ -2756,12 +2468,9 @@
         state.balance -= inputVal;
         state.goldGrams += gramsPurchased;
         addTransaction("transfer", inputVal, `Bought ${gramsPurchased.toFixed(4)}g 24K Digital Gold`);
-        playSound("gold", state.soundEnabled);
-        triggerConfetti(55);
         toast(`Purchased ${gramsPurchased.toFixed(4)}g of 24K gold!`);
       } else {
         if (state.goldGrams < inputVal) {
-          playSound("error", state.soundEnabled);
           toast("You do not hold that much gold to sell.", "error");
           return;
         }
@@ -2769,7 +2478,6 @@
         state.goldGrams -= inputVal;
         state.balance += bdtProceeds;
         addTransaction("add-money", bdtProceeds, `Sold ${inputVal.toFixed(4)}g Digital Gold`);
-        playSound("gold", state.soundEnabled);
         toast(`Sold ${inputVal.toFixed(4)}g of gold for ৳${money(bdtProceeds)}!`);
       }
 
@@ -2831,7 +2539,6 @@
       };
 
       const handleQuery = (promptType, customText = "") => {
-        playSound("tap", state.soundEnabled);
         let userText = customText;
         let reply = "";
 
@@ -2866,15 +2573,10 @@
         }
 
         appendMsg("user", safe(userText));
-
-        setTimeout(() => {
-          playSound("beep", state.soundEnabled);
-          appendMsg("bot", reply);
-        }, 220);
+        appendMsg("bot", reply);
       };
 
       document.querySelector("#ai-coach-btn")?.addEventListener("click", () => {
-        playSound("tap", state.soundEnabled);
         if (chatBody && chatBody.children.length === 0) {
           appendMsg("bot", `Hi Shihab — your wallet currently holds <strong>৳${money(state.balance)}</strong> across <strong>${state.vaults.length} vaults</strong>. Pick a quick topic below or ask about your balance or expenses.`);
         }
@@ -2906,7 +2608,6 @@
 
       document.querySelector("#view-statement-btn")?.addEventListener("click", () => {
         if (!statementContent) return;
-        playSound("tap", state.soundEnabled);
 
         const now = new Date();
         const totalInflow = state.history.filter((tx) => tx.direction > 0).reduce((s, tx) => s + tx.amount, 0);
@@ -3045,7 +2746,6 @@
       };
 
       const unlock = () => {
-        playSound("success", state.soundEnabled);
         overlay.classList.add("hidden");
         enteredPin = "";
         updateDots();
@@ -3055,30 +2755,25 @@
       const handleKey = (key) => {
         if (enteredPin.length < 4) {
           enteredPin += key;
-          playSound("tap", state.soundEnabled);
           updateDots();
 
           if (enteredPin.length === 4) {
-            setTimeout(() => {
-              if (enteredPin === state.pin || enteredPin === "0000") {
-                unlock();
-              } else {
-                playSound("error", state.soundEnabled);
-                overlay.classList.add("lock-shake");
-                setTimeout(() => {
-                  overlay.classList.remove("lock-shake");
-                  enteredPin = "";
-                  updateDots();
-                }, 450);
-                toast("Incorrect PIN. Try 0000.", "error");
-              }
-            }, 120);
+            if (enteredPin === state.pin || enteredPin === "0000") {
+              unlock();
+            } else {
+              overlay.classList.add("lock-shake");
+              setTimeout(() => {
+                overlay.classList.remove("lock-shake");
+                enteredPin = "";
+                updateDots();
+              }, 350);
+              toast("Incorrect PIN. Try 0000.", "error");
+            }
           }
         }
       };
 
       document.querySelector("#lock-wallet-btn")?.addEventListener("click", () => {
-        playSound("freeze", state.soundEnabled);
         overlay.classList.remove("hidden");
         enteredPin = "";
         updateDots();
@@ -3091,22 +2786,18 @@
 
       document.querySelector("#lock-clear-btn")?.addEventListener("click", () => {
         enteredPin = "";
-        playSound("tap", state.soundEnabled);
         updateDots();
       });
 
       document.querySelector("#lock-backspace-btn")?.addEventListener("click", () => {
         if (enteredPin.length > 0) {
           enteredPin = enteredPin.slice(0, -1);
-          playSound("tap", state.soundEnabled);
           updateDots();
         }
       });
 
       document.querySelector("#biometric-unlock-btn")?.addEventListener("click", () => {
-        playSound("card-flip", state.soundEnabled);
-        toast("Touch ID / Face ID verified successfully!");
-        setTimeout(unlock, 350);
+        unlock();
       });
     };
 
@@ -3122,33 +2813,6 @@
     renderGold();
     renderFinancialHealthScore();
 
-    // Sound Toggle Controller
-    const initTiltPhysics = () => {};
-
-    const initAudioVisualizer = () => {
-      const btn = document.querySelector("#soundwave-toggle-btn");
-      if (!btn) return;
-
-      const updateBtnUI = () => {
-        btn.classList.toggle("is-muted", !state.soundEnabled);
-        btn.innerHTML = `<i class="fa-solid ${state.soundEnabled ? "fa-volume-high" : "fa-volume-xmark"}"></i>`;
-        btn.setAttribute("title", `Sound Effects: ${state.soundEnabled ? "On (Click to mute)" : "Muted (Click to enable)"}`);
-      };
-      updateBtnUI();
-
-      btn.addEventListener("click", () => {
-        state.soundEnabled = !state.soundEnabled;
-        save();
-        updateBtnUI();
-        if (state.soundEnabled) {
-          playSound("tap", true);
-          toast("Sound effects enabled.");
-        } else {
-          toast("Sound effects muted.");
-        }
-      });
-    };
-
     // -------------------------------------------------------------
     // PAYOO CAFÉ DRINKS & CUSTOM RECIPE BUILDER
     // -------------------------------------------------------------
@@ -3156,7 +2820,6 @@
     let renderRewardsPoints = () => {};
     let handleOrderDrink = () => {};
     let openAiCrafterStudio = () => {};
-    let toggleDashboardVideo = () => {};
 
     const getDrinkVisualIcon = (category) => {
       if (category === "matcha") return '<i class="fa-solid fa-leaf"></i>';
@@ -3164,38 +2827,7 @@
       return '<i class="fa-solid fa-mug-hot"></i>';
     };
 
-    const initAiDrinksAndAmbiance = () => {
-      const dashboardVideoContainer = document.querySelector("#dashboard-bg-video-container");
-      const dashboardVideoToggleBtn = document.querySelector("#dashboard-video-toggle-btn");
-
-      const applyDashboardVideo = (active) => {
-        if (!dashboardVideoContainer) return;
-        dashboardVideoContainer.classList.toggle("is-active", active);
-        if (dashboardVideoToggleBtn) {
-          dashboardVideoToggleBtn.classList.toggle("is-active", active);
-          dashboardVideoToggleBtn.setAttribute(
-            "title",
-            active ? "Ambient Background Video: On (Click to hide)" : "Ambient Background Video: Off (Click to enable)"
-          );
-        }
-        localStorage.setItem("payoo_dashboard_video", active ? "true" : "false");
-      };
-
-      toggleDashboardVideo = () => {
-        const isCurrentlyActive = dashboardVideoContainer?.classList.contains("is-active") || false;
-        const nextState = !isCurrentlyActive;
-        applyDashboardVideo(nextState);
-        playSound("tap", state.soundEnabled);
-        toast(nextState ? "Ambient background video enabled." : "Ambient background video hidden.");
-      };
-
-      if (dashboardVideoToggleBtn) {
-        dashboardVideoToggleBtn.addEventListener("click", toggleDashboardVideo);
-      }
-      if (localStorage.getItem("payoo_dashboard_video") === "true") {
-        applyDashboardVideo(true);
-      }
-
+    const initCafeRewards = () => {
       renderRewardsPoints = () => {
         const ptsDisplay = document.querySelector("#rewards-pts-display");
         if (ptsDisplay) {
@@ -3226,8 +2858,6 @@
         return `
           <article class="drink-card ${drink.isCustom ? "is-custom-synthesis" : ""}" data-drink-card-id="${safe(drink.id)}">
             <div class="drink-header" style="background: ${drink.color};">
-              <div class="liquid-wave"></div>
-              <div class="liquid-wave liquid-wave--two"></div>
               <span class="drink-tag-pill">${safe(drink.tag)}</span>
               <div class="drink-visual" aria-hidden="true">${visualHtml}</div>
             </div>
@@ -3316,7 +2946,6 @@
           btn.addEventListener("click", () => {
             categoryTabsContainer.querySelectorAll(".drink-tab-btn").forEach((b) => b.classList.remove("is-active"));
             btn.classList.add("is-active");
-            playSound("tap", state.soundEnabled);
             renderDrinkCards(btn.dataset.cat || "all");
           });
         });
@@ -3373,7 +3002,6 @@
           else drinkOrderModal.setAttribute("open", "");
         }
 
-        triggerConfetti(36);
         toast(`Order placed for ${drink.name}. Pickup QR voucher generated.`, "success");
       };
 
@@ -3383,9 +3011,7 @@
 
       openAiCrafterStudio = () => {
         if (!aiDrinkModal) return;
-        playSound("tap", state.soundEnabled);
         document.querySelector("#crafter-inputs-step")?.classList.remove("hidden");
-        document.querySelector("#crafter-synthesis-step")?.classList.add("hidden");
         if (typeof aiDrinkModal.showModal === "function") aiDrinkModal.showModal();
         else aiDrinkModal.setAttribute("open", "");
       };
@@ -3401,7 +3027,6 @@
           tile.addEventListener("click", () => {
             grid.querySelectorAll(".crafter-tile").forEach((t) => t.classList.remove("is-selected"));
             tile.classList.add("is-selected");
-            playSound("tap", state.soundEnabled);
           });
         });
       });
@@ -3444,7 +3069,6 @@
             sweetnessSlider.value = pick.sweet;
             sweetnessValLabel.textContent = SWEET_LABELS[pick.sweet];
           }
-          playSound("tap", state.soundEnabled);
           toast("Suggested pairing selected.");
         });
       }
@@ -3464,60 +3088,45 @@
           const boosterName = selectedBoosterTile?.dataset.booster || "steamed oat milk";
           const sweetnessText = sweetnessValLabel?.textContent || "50% (Balanced)";
 
-          const inputsStep = document.querySelector("#crafter-inputs-step");
-          const synthStep = document.querySelector("#crafter-synthesis-step");
+          const customId = `custom-ai-${Date.now()}`;
+          const newDrink = {
+            id: customId,
+            name: `${vibeName} ${baseName}`,
+            category: "custom-ai",
+            iconCategory: selectedBaseTile?.dataset.cat || "coffee",
+            price: 300,
+            points: 65,
+            rating: "5.0",
+            orders: 1,
+            tag: "Custom Recipe",
+            vibe: vibeName,
+            notes: `${vibeFlavor}, finished with ${boosterName} (${sweetnessText}).`,
+            color: baseGrad,
+            isCustom: true
+          };
 
-          if (inputsStep) inputsStep.classList.add("hidden");
-          if (synthStep) synthStep.classList.remove("hidden");
+          state.drinks.unshift(newDrink);
+          save();
 
-          playSound("tap", state.soundEnabled);
+          aiDrinkModal?.close();
 
-          setTimeout(() => {
-            const customId = `custom-ai-${Date.now()}`;
-            const newDrink = {
-              id: customId,
-              name: `${vibeName} ${baseName}`,
-              category: "custom-ai",
-              iconCategory: selectedBaseTile?.dataset.cat || "coffee",
-              price: 300,
-              points: 65,
-              rating: "5.0",
-              orders: 1,
-              tag: "Custom Recipe",
-              vibe: vibeName,
-              notes: `${vibeFlavor}, finished with ${boosterName} (${sweetnessText}).`,
-              color: baseGrad,
-              isCustom: true
-            };
-
-            state.drinks.unshift(newDrink);
-            save();
-
-            if (inputsStep) inputsStep.classList.remove("hidden");
-            if (synthStep) synthStep.classList.add("hidden");
-            aiDrinkModal?.close();
-
-            renderDrinkCards("all");
-            if (categoryTabsContainer) {
-              categoryTabsContainer.querySelectorAll(".drink-tab-btn").forEach((b) => {
-                b.classList.toggle("is-active", b.dataset.cat === "all");
-              });
-            }
-            playSound("success", state.soundEnabled);
-            toast(`Saved "${newDrink.name}" to your drink menu.`, "success");
-          }, 850);
+          renderDrinkCards("all");
+          if (categoryTabsContainer) {
+            categoryTabsContainer.querySelectorAll(".drink-tab-btn").forEach((b) => {
+              b.classList.toggle("is-active", b.dataset.cat === "all");
+            });
+          }
+          toast(`Saved "${newDrink.name}" to your drink menu.`, "success");
         });
       }
 
       renderDrinkCards();
     };
 
-    initAiDrinksAndAmbiance();
+    initCafeRewards();
     initScreenLock();
     initAICoach();
     initBankStatement();
-    initTiltPhysics();
-    initAudioVisualizer();
     navigate(selectedView);
   }
 
