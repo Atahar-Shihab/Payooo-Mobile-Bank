@@ -134,12 +134,12 @@
     redeemed: false,
     theme: "light",
     pin: "1111",
-    demoRevision: 2,
+    demoRevision: 3,
     virtualCard: {
-      number: "4532 8891 7623 9184",
+      number: "1111 1111 1111 1111",
       holder: "DEMO USER",
       expiry: "10/29",
-      cvv: "782",
+      cvv: "111",
       frozen: false,
       onlineActive: true,
       intlActive: false,
@@ -205,14 +205,16 @@
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (!stored) return structuredClone(INITIAL_STATE);
       const virtualCard = stored.virtualCard ? { ...INITIAL_STATE.virtualCard, ...stored.virtualCard } : structuredClone(INITIAL_STATE.virtualCard);
-      const needsDemoUpgrade = (Number(stored.demoRevision) || 1) < 2;
+      const needsDemoUpgrade = (Number(stored.demoRevision) || 1) < 3;
       if (needsDemoUpgrade) {
         virtualCard.holder = INITIAL_STATE.virtualCard.holder;
+        virtualCard.number = INITIAL_STATE.virtualCard.number;
+        virtualCard.cvv = INITIAL_STATE.virtualCard.cvv;
       }
-      return {
+      const hydrated = {
         ...INITIAL_STATE,
         ...stored,
-        demoRevision: 2,
+        demoRevision: 3,
         pin: needsDemoUpgrade && (!stored.pin || stored.pin === "0000") ? INITIAL_STATE.pin : (stored.pin || INITIAL_STATE.pin),
         theme: stored.theme || INITIAL_STATE.theme,
         monthlyBudget: Number(stored.monthlyBudget) || INITIAL_STATE.monthlyBudget,
@@ -232,6 +234,10 @@
         notifications: Array.isArray(stored.notifications) ? stored.notifications : INITIAL_STATE.notifications,
         history: Array.isArray(stored.history) ? stored.history : INITIAL_STATE.history
       };
+      if (needsDemoUpgrade) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(hydrated));
+      }
+      return hydrated;
     } catch {
       return structuredClone(INITIAL_STATE);
     }
@@ -2189,7 +2195,7 @@
     // Regenerate card details
     document.querySelector("#regenerate-card-btn")?.addEventListener("click", () => {
       const randNum = () => Math.floor(1000 + Math.random() * 9000);
-      state.virtualCard.number = `4532 ${randNum()} ${randNum()} ${randNum()}`;
+      state.virtualCard.number = `1111 ${randNum()} ${randNum()} ${randNum()}`;
       state.virtualCard.cvv = String(Math.floor(100 + Math.random() * 900));
       save();
       renderVirtualCard();
@@ -3000,7 +3006,7 @@
 
         if (nameEl) nameEl.textContent = drink.name;
         if (orderIdEl) orderIdEl.textContent = orderId;
-        if (methodEl) methodEl.textContent = isPointsRedeem ? `Reward Points (${drink.points} pts)` : "Payoo Wallet (•••• 9184)";
+        if (methodEl) methodEl.textContent = isPointsRedeem ? `Reward Points (${drink.points} pts)` : "Payoo Wallet (•••• 1111)";
         if (amountEl) amountEl.textContent = isPointsRedeem ? "৳0.00 (Redeemed)" : `৳${money(drink.price)}`;
 
         if (qrBox) {

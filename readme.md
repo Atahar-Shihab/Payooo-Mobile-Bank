@@ -86,7 +86,7 @@ Payooo-Mobile-Bank/
 ├── index.html                # Product landing page & sign-in portal
 ├── home.html                 # Dashboard application shell
 ├── manifest.json             # PWA web manifest
-├── sw.js                     # Offline asset cache service worker (payoo-v4.0)
+├── sw.js                     # Offline asset cache service worker (payoo-v4.1)
 └── readme.md                 # Project documentation
 ```
 

@@ -160,7 +160,7 @@
                       <i class="fa-solid fa-wifi card-contactless-wave"></i>
                     </div>
                     <div class="card-pan-row">
-                      <span id="card-pan-display">4532 •••• •••• 9184</span>
+                      <span id="card-pan-display">1111 •••• •••• 1111</span>
                       <button id="copy-card-num-btn" class="round-button small-round" type="button" title="Copy card number" style="background: rgba(255,255,255,0.14); color: #fff; width: 30px; height: 30px; border: 0;"><i class="fa-regular fa-copy"></i></button>
                     </div>
                     <div class="card-meta-bottom">
@@ -292,7 +292,7 @@
               </div>
               <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end;">
                 <button id="open-crafter-from-cards-btn" class="button button--gold button--sm" type="button"><i class="fa-solid fa-sliders"></i> Build Custom Drink</button>
-                <small style="color: rgba(255,255,255,0.65); font-size: 0.72rem;">Pass ID: PAYOO-CAFE-9184</small>
+                <small style="color: rgba(255,255,255,0.65); font-size: 0.72rem;">Pass ID: PAYOO-CAFE-1111</small>
               </div>
             </div>
 
@@ -1024,7 +1024,7 @@
         </div>
         <div class="voucher-prep-badge"><i class="fa-solid fa-circle-check"></i> Order Confirmed · Est. 4 mins</div>
         <h2 id="voucher-drink-name" style="margin: 0 0 6px; font-family: Manrope, sans-serif; font-size: 1.35rem;">Uji Ceremonial Matcha</h2>
-        <div class="voucher-order-id" id="voucher-order-id">DRK-918420</div>
+        <div class="voucher-order-id" id="voucher-order-id">DRK-111120</div>
 
         <div class="voucher-qr-box" id="voucher-qr-container"></div>
 
@@ -1033,7 +1033,7 @@
         <div style="background: var(--canvas); border-radius: 12px; padding: 12px; font-size: 0.78rem; text-align: left; margin-bottom: 20px;">
           <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
             <span style="color: var(--muted);">Payment Method:</span>
-            <strong style="color: var(--ink);" id="voucher-payment-method">Payoo Wallet (•••• 9184)</strong>
+            <strong style="color: var(--ink);" id="voucher-payment-method">Payoo Wallet (•••• 1111)</strong>
           </div>
           <div style="display: flex; justify-content: space-between;">
             <span style="color: var(--muted);">Amount Paid:</span>
@@ -1053,7 +1053,7 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
         });
       }
     </script>
