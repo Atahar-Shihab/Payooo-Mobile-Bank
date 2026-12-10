@@ -4,8 +4,8 @@
   "description": "Bangladeshi Digital Wallet & Mobile Financial Sandbox",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0d0b1d",
-  "theme_color": "#17162f",
+  "background_color": "#f5f5fb",
+  "theme_color": "#1d1b38",
   "icons": [
     {
       "src": "./assets/logo.png",

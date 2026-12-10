@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#17162f" />
-    <meta name="description" content="Payoo Mobile Bank: send money with zero fees, recharge airtime, pay utility bills, manage virtual cards and savings vaults, and review account analytics." />
+    <meta name="theme-color" content="#1d1b38" />
+    <meta name="description" content="Payoo Mobile Bank: manage wallet balances, transfers, airtime recharge, utility bills, virtual cards, savings vaults, and transactions." />
     <meta property="og:title" content="Payoo — Wallet Dashboard" />
     <meta property="og:description" content="Manage your Payoo balance, transfers, bills, virtual card controls, vaults, and partner rewards." />
     <meta property="og:image" content="./assets/logo.png" />
@@ -19,13 +19,6 @@
     <link rel="stylesheet" href="./assets/css/app.css" />
   </head>
   <body class="app-page">
-    <!-- Optional Dashboard Ambient Background Video -->
-    <div id="dashboard-bg-video-container" class="dashboard-bg-video-container" aria-hidden="true">
-      <video id="dashboard-bg-video" class="dashboard-bg-video" autoplay muted loop playsinline preload="auto">
-        <source src="./assets/video/bg-cinematic.mp4" type="video/mp4" />
-      </video>
-    </div>
-
     <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
 
     <div class="app-layout">
@@ -44,7 +37,7 @@
           <button class="nav-link" data-view="rewards"><i class="fa-solid fa-mug-hot"></i><span>Rewards &amp; Café</span></button>
         </nav>
         <div class="sidebar-bottom">
-          <div class="mini-wallet"><span class="mini-wallet__icon"><i class="fa-solid fa-shield-halved"></i></span><div><small>Account protection</small><strong>PIN verified</strong></div></div>
+          <div class="mini-wallet"><span class="mini-wallet__icon"><i class="fa-solid fa-shield-halved"></i></span><div><small>Account status</small><strong>PIN verified</strong></div></div>
           <button id="logout-btn" class="logout-button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out</button>
         </div>
       </aside>
@@ -54,14 +47,10 @@
           <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
           <div class="page-title"><p id="today-date"></p><h1 id="page-heading">Good morning, Shihab</h1></div>
           <div class="topbar-actions">
-            <button id="search-trigger-btn" class="round-button" aria-label="Open quick command palette" title="Quick Actions (Ctrl+K)"><i class="fa-solid fa-magnifying-glass"></i></button>
-            <button id="soundwave-toggle-btn" class="round-button audio-toggle-btn" aria-label="Toggle UI sound effects" title="Sound Effects: Active">
-              <i class="fa-solid fa-volume-high"></i>
-            </button>
-            <button id="ai-coach-btn" class="round-button" aria-label="Spending assistant" title="Spending Assistant"><i class="fa-regular fa-comment-dots"></i></button>
-            <button id="dashboard-video-toggle-btn" class="round-button" aria-label="Toggle ambient background video" title="Toggle Ambient Video Background"><i class="fa-solid fa-film"></i></button>
+            <button id="search-trigger-btn" class="round-button topbar-desktop-only" aria-label="Open quick command palette" title="Quick Actions (Ctrl+K)"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button id="ai-coach-btn" class="round-button" aria-label="Ledger summary" title="Spending Assistant"><i class="fa-regular fa-comment-dots"></i></button>
             <button id="theme-toggle-btn" class="round-button" aria-label="Toggle light or dark theme" title="Toggle Theme (Alt+T)"><i class="fa-solid fa-moon"></i></button>
-            <button id="lock-wallet-btn" class="round-button" aria-label="Lock screen" title="Lock Wallet Screen"><i class="fa-solid fa-lock"></i></button>
+            <button id="lock-wallet-btn" class="round-button topbar-desktop-only" aria-label="Lock screen" title="Lock Wallet Screen"><i class="fa-solid fa-lock"></i></button>
             <button id="my-qr-btn" class="round-button" aria-label="My QR code" title="Show Personal QR Code"><i class="fa-solid fa-qrcode"></i></button>
             <button id="notification-btn" class="round-button notification-button" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell"></i><b id="notif-badge"></b></button>
             <button id="profile-btn" class="profile-button" aria-label="Account profile"><span id="user-initials">AS</span><i class="fa-solid fa-chevron-down"></i></button>
@@ -74,7 +63,6 @@
             <div class="intro-row"><div><p class="eyebrow">WALLET OVERVIEW</p><h2>Account summary</h2></div><button class="text-cta" data-view="activity">View all activity <i class="fa-solid fa-arrow-right"></i></button></div>
             <section class="wallet-grid" aria-label="Wallet overview">
               <article class="balance-card">
-                <div class="card-glow"></div>
                 <div class="balance-top"><div><p>Available balance</p><h2><span>৳</span> <strong id="balance">45,000.00</strong></h2></div><button id="balance-visibility" class="balance-visibility" type="button" aria-label="Hide balance"><i class="fa-regular fa-eye"></i></button></div>
                 <div class="balance-footer"><span><i class="fa-solid fa-circle-check"></i> Verified account</span><span id="account-mask">•••• 9184</span></div>
               </article>
@@ -83,7 +71,7 @@
             </section>
 
             <section class="service-section">
-              <div class="section-header"><div><p class="eyebrow">QUICK ACTIONS</p><h2>Everyday services</h2></div><span class="shortcut-hint"><i class="fa-solid fa-bolt"></i> Press Ctrl+K to jump</span></div>
+              <div class="section-header"><div><p class="eyebrow">QUICK ACTIONS</p><h2>Everyday services</h2></div><span class="shortcut-hint">Ctrl+K for quick menu</span></div>
               <div class="service-grid">
                 <button class="service-card service-card--primary" data-action="add-money"><span class="service-icon"><i class="fa-solid fa-plus"></i></span><strong>Add money</strong><small>Top up from bank or card</small><i class="service-arrow fa-solid fa-arrow-up-right-from-square"></i></button>
                 <button class="service-card" data-action="transfer"><span class="service-icon service-icon--blue"><i class="fa-solid fa-paper-plane"></i></span><strong>Send money</strong><small>Zero-fee P2P transfer</small><i class="service-arrow fa-solid fa-arrow-up-right-from-square"></i></button>
@@ -107,7 +95,6 @@
               </article>
             </section>
 
-            <!-- Global Inward Remittance Section -->
             <section class="remittance-section">
               <div class="surface-card remittance-card">
                 <div class="remittance-card__info">
@@ -157,12 +144,12 @@
                 <h2>Virtual Card &amp; Security</h2>
                 <p>Manage your virtual Visa card, freeze controls, online merchant access, and monthly spend cap.</p>
               </div>
-              <button id="flip-card-btn" class="button button--dark" type="button"><i class="fa-solid fa-arrows-rotate"></i> Flip Card</button>
+              <button id="flip-card-btn" class="button button--dark" type="button"><i class="fa-solid fa-repeat"></i> Show Card Back</button>
             </div>
 
             <div class="card-showcase-grid">
               <div class="virtual-card-wrapper">
-                <div class="virtual-card" id="virtual-card" title="Click to flip card">
+                <div class="virtual-card" id="virtual-card">
                   <div class="virtual-card__face virtual-card__face--front">
                     <div class="card-top-row">
                       <div class="card-brand-label">pay<span>oo</span></div>
@@ -174,7 +161,7 @@
                     </div>
                     <div class="card-pan-row">
                       <span id="card-pan-display">4532 •••• •••• 9184</span>
-                      <button id="copy-card-num-btn" class="round-button small-round" type="button" title="Copy card number" style="background: rgba(255,255,255,0.15); color: #fff; width: 30px; height: 30px; border: 0;"><i class="fa-regular fa-copy"></i></button>
+                      <button id="copy-card-num-btn" class="round-button small-round" type="button" title="Copy card number" style="background: rgba(255,255,255,0.14); color: #fff; width: 30px; height: 30px; border: 0;"><i class="fa-regular fa-copy"></i></button>
                     </div>
                     <div class="card-meta-bottom">
                       <div class="card-meta-col">
@@ -206,16 +193,16 @@
                       </div>
                       <div style="display: flex; justify-content: space-between; align-items: center;">
                         <button id="reveal-cvv-btn" class="subtle-button" type="button" style="color: #ffd066; background: rgba(255,255,255,0.08); font-size: 0.72rem; padding: 5px 10px;"><i class="fa-regular fa-eye"></i> Reveal CVV (15s)</button>
-                        <div class="card-hologram"></div>
+                        <span style="font-size: 0.68rem; color: rgba(255,255,255,0.6); font-weight: 700;">VISA DEBIT</span>
                       </div>
                       <p class="card-back-disclaimer">
-                        Virtual sandbox card issued inside the Payoo demo wallet environment. Keep PIN and CVV confidential.
+                        Virtual card issued for the Payoo demo wallet environment. Keep PIN and CVV confidential.
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <small style="color: var(--muted); font-size: 0.75rem;"><i class="fa-regular fa-hand-pointer"></i> Click the card to flip and inspect CVV</small>
+                <small style="color: var(--muted); font-size: 0.75rem;">Use "Show Card Back" or click the card to inspect CVV</small>
               </div>
 
               <div class="card-controls-panel">
@@ -277,7 +264,7 @@
                 </div>
 
                 <div style="display: flex; gap: 12px;">
-                  <button id="regenerate-card-btn" class="button button--soft button--sm" type="button" style="flex: 1;"><i class="fa-solid fa-arrows-rotate"></i> Issue New Number</button>
+                  <button id="regenerate-card-btn" class="button button--soft button--sm" type="button" style="flex: 1;"><i class="fa-solid fa-rotate"></i> Issue New Number</button>
                   <button id="card-export-pin-btn" class="button button--soft button--sm" type="button" style="flex: 1;"><i class="fa-solid fa-key"></i> View Card PIN</button>
                 </div>
               </div>
@@ -296,10 +283,10 @@
               <div class="member-pass-info">
                 <span class="member-pass-badge"><i class="fa-solid fa-mug-hot"></i> PARTNER CAFÉ PASS</span>
                 <h3>Payoo Café Gold Member</h3>
-                <p>15% instant cashback at partner cafés across Dhaka plus custom drink orders charged directly to your wallet.</p>
+                <p>15% cashback at partner cafés across Dhaka plus custom drink orders charged directly to your wallet.</p>
                 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 0.75rem; color: #f6d57a;">
-                  <span><i class="fa-solid fa-percent"></i> 15% Partner Cashback</span>
-                  <span><i class="fa-solid fa-star"></i> Platinum Tier</span>
+                  <span><i class="fa-solid fa-percent"></i> 15% Cashback</span>
+                  <span><i class="fa-solid fa-star"></i> Gold Tier</span>
                   <span><i class="fa-solid fa-circle-check"></i> Active</span>
                 </div>
               </div>
@@ -314,7 +301,7 @@
                 <p class="eyebrow">FEATURED DRINKS</p>
                 <h2>Quick Café Order</h2>
               </div>
-              <span class="shortcut-hint"><i class="fa-solid fa-bolt"></i> 1-tap wallet checkout</span>
+              <span class="shortcut-hint">Direct wallet checkout</span>
             </div>
             <div id="lifestyle-drink-cards" class="drink-cards-grid" style="margin-bottom: 20px;"></div>
           </section>
@@ -325,7 +312,7 @@
               <div>
                 <p class="eyebrow">SAVINGS &amp; ASSETS</p>
                 <h2>Vaults &amp; Digital Gold</h2>
-                <p>Organize savings targets, watch monthly spend against your budget, and buy or sell 24K gold.</p>
+                <p>Organize savings targets, monitor monthly spend against your budget, and buy or sell 24K gold.</p>
               </div>
               <button id="create-vault-btn" class="button button--dark" type="button"><i class="fa-solid fa-plus"></i> New Vault</button>
             </div>
@@ -351,7 +338,7 @@
               <div>
                 <span class="gold-badge"><i class="fa-solid fa-coins"></i> 24K DIGITAL GOLD</span>
                 <h2>Fractional Gold Holdings</h2>
-                <p>Buy or liquidate fractional 24K gold at current reference pricing with instant settlement back to your wallet.</p>
+                <p>Buy or liquidate fractional 24K gold at current reference pricing with settlement back to your wallet.</p>
                 <div class="gold-metrics-row">
                   <div class="gold-metric-item">
                     <small>Reference Price / g</small>
@@ -382,7 +369,7 @@
                 <p class="eyebrow">GOALS</p>
                 <h2>Savings Vaults</h2>
               </div>
-              <span class="shortcut-hint"><i class="fa-solid fa-piggy-bank"></i> Instant deposit &amp; withdrawal</span>
+              <span class="shortcut-hint">Transfer to or from wallet</span>
             </div>
             <div id="vaults-container" class="vaults-grid"></div>
           </section>
@@ -456,7 +443,7 @@
               <div class="score-gauge-box">
                 <svg class="gauge-svg" viewBox="0 0 240 130">
                   <path d="M 30 115 A 90 90 0 0 1 210 115" fill="none" stroke="var(--line)" stroke-width="16" stroke-linecap="round"/>
-                  <path id="score-gauge-arc" d="M 30 115 A 90 90 0 0 1 210 115" fill="none" stroke="url(#scoreGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="60" style="transition: stroke-dashoffset 0.8s ease;"/>
+                  <path id="score-gauge-arc" d="M 30 115 A 90 90 0 0 1 210 115" fill="none" stroke="url(#scoreGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="60"/>
                   <defs>
                     <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stop-color="#ee7d68"/>
@@ -502,10 +489,10 @@
               <div class="cafe-hero-copy">
                 <span class="points-pill"><i class="fa-solid fa-mug-hot"></i> PAYOO CAFÉ &amp; REWARDS</span>
                 <h2>Specialty drinks &amp; partner vouchers.</h2>
-                <p>Order espresso, matcha, and chilled coolers from partner lounges with your wallet balance or points, or customize your own recipe.</p>
+                <p>Order espresso, matcha, and chilled coolers from partner lounges with your wallet balance or points, or customize a recipe.</p>
               </div>
               <div class="cafe-hero-actions">
-                <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 10px 14px; text-align: center;">
+                <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 10px 14px; text-align: center;">
                   <span style="font-size: 0.68rem; color: rgba(255,255,255,0.72); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;">Points Balance</span>
                   <strong id="rewards-pts-display" style="display: block; font-family: Manrope, sans-serif; font-size: 1.45rem; color: #f6d57a;">150 pts</strong>
                 </div>
@@ -656,8 +643,8 @@
           </div>
           <div class="qr-canvas-wrapper" id="qr-canvas-container"></div>
           <div class="qr-badge-strip">
-            <span><i class="fa-solid fa-bolt"></i> Zero Transfer Fee</span>
-            <span><i class="fa-solid fa-shield-halved"></i> PIN Protected</span>
+            <span>Zero Transfer Fee</span>
+            <span>PIN Protected</span>
           </div>
         </div>
         <div class="qr-actions">
@@ -676,8 +663,6 @@
         <h2>Scan to pay</h2>
         <p>Select a sample merchant below to simulate scanning a counter QR code.</p>
         <div class="scanner-viewport">
-          <div class="scanner-radar-ripple"></div>
-          <div class="scanner-laser"></div>
           <div class="scanner-corners">
             <span class="corner tl"></span>
             <span class="corner tr"></span>
@@ -685,7 +670,7 @@
             <span class="corner br"></span>
           </div>
           <div class="scanner-instruction">
-            <i class="fa-solid fa-expand"></i> Align QR code inside frame
+            <i class="fa-solid fa-qrcode"></i> Align QR code inside frame
           </div>
           <button id="scanner-torch-btn" class="scanner-torch" type="button" aria-label="Toggle flashlight"><i class="fa-solid fa-bolt"></i></button>
         </div>
@@ -802,7 +787,7 @@
       </form>
     </dialog>
 
-    <!-- Official Account Statement Modal -->
+    <!-- Account Statement Modal -->
     <dialog id="statement-dialog" class="statement-dialog">
       <div class="modal-top" style="padding: 16px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center;">
         <span class="eyebrow" style="margin: 0;"><i class="fa-solid fa-file-invoice"></i> ACCOUNT STATEMENT</span>
@@ -933,8 +918,6 @@
       </button>
     </div>
 
-    <canvas id="confetti-canvas"></canvas>
-
     <!-- Custom Drink Builder Modal -->
     <dialog id="ai-drink-modal" class="ai-crafter-dialog">
       <div class="crafter-header">
@@ -1024,12 +1007,6 @@
           <button class="button button--primary button--wide button--lg" type="submit">
             <i class="fa-solid fa-plus"></i> Save Recipe to Menu
           </button>
-        </div>
-
-        <div id="crafter-synthesis-step" class="synthesis-overlay hidden">
-          <div class="synthesis-spinner"></div>
-          <div class="synthesis-status-text" id="synthesis-status-text">Saving custom recipe...</div>
-          <p class="synthesis-subtext" id="synthesis-subtext">Adding card to your Payoo Café list</p>
         </div>
       </form>
     </dialog>
