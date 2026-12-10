@@ -13,8 +13,8 @@ A client-side mobile banking and digital wallet web application modeled after ev
 
 | Field | Demo Value | Notes |
 | :--- | :--- | :--- |
-| **Mobile Number** | `00000000000` *(or any 11-digit `01XXXXXXXXX`)* | Click **Auto-fill** on the sign-in panel |
-| **Security PIN** | `0000` | Required for login and outgoing transactions |
+| **Mobile Number** | `11111111111` *(or any 11-digit `01XXXXXXXXX`)* | Click **Auto-fill** on the sign-in panel |
+| **Security PIN** | `1111` | Required for login and outgoing transactions |
 | **Welcome Promo** | `PAYOO100` | Claims `৳100.00` once in Rewards |
 | **Starter Balance** | `৳45,000.00` | Stored under `payoo-wallet-v2` in `localStorage` |
 
